@@ -87,4 +87,25 @@ footer { margin-top: auto; padding-top: 3px; border-top: 1px solid #e3e6ea; font
 <td class="p base nls">669.00</td><td class="p today">669.00</td><td class="c"><span class="flat">0.00</span></td><td class="c"><span class="flat">0.0%</span></td><td class="spc"><svg class="sp" width="100" height="22" viewBox="0 0 100 22" data-sku="zendure-ab3000l" data-market="nl" data-series="669,669,669,669,669,669,669"><polyline points="3.0,11.0 18.7,11.0 34.3,11.0 50.0,11.0 65.7,11.0 81.3,11.0 97.0,11.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="3.0" cy="11.0" r="2" fill="#fff" stroke="#6b7280" stroke-width="1.2"/><circle cx="97.0" cy="11.0" r="2.4" fill="#6b7280"/></svg></td></tr>
 </tbody></table>
 <footer>口径：基准价 = 官网价（12-15 采集）；今日比价价 = 12-15 比价价（德国 Idealo 比价最低价，荷兰 thuisbatterijgids）。差额 = 今日比价价相对官网价，表示比价渠道比官网低/高多少，不是一周自身涨跌。缩略图 = 每日比价价，按各 SKU 自身一周最低–最高缩放，只看形状；空心点 = 窗口起点，实心点 = 12-15，虚线 = 起点价；荷兰比价自 12-09 起。<br>官网价未取到（未用比价价或旧报价代替）：德国 安克 E1600（缺官网链接）、E1600 Pro（今日失败，仅留 11-02 旧报价）、E5000 Pro（今日 404，仅留 11-10 旧报价）、Marstek 两款（官网未公开售价）；荷兰 Marstek Venus E Mini、Zendure 3000/4000 Mix AC+。荷兰安克 E1600、E1600 Pro 无荷兰比价记录。来源：竞品价格监控看板 2026-12-15 · 内部样稿 v3。</footer>
-</div></body></html>
+</div><style id="hub-fit">
+/* 合并页用：把 1123px 宽的 A4 横版版式等比放大到可用宽度（打印不受影响） */
+@media screen {
+  html, body { background: #fff; }
+  body { overflow-x: hidden; }
+  .page { zoom: var(--hub-scale, 1); }
+}
+</style>
+<script id="hub-fit-js">
+(function () {
+  var BASE_W = 1123;
+  var page = document.querySelector('.page');
+  function fit() {
+    var w = document.documentElement.clientWidth;
+    var s = Math.max(0.3, w / BASE_W);
+    page.style.setProperty('--hub-scale', s.toFixed(4));
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body></html>
