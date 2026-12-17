@@ -7,7 +7,10 @@ Data sources (public, no login):
   https://plug-in-energy-price-monitor.pages.dev/api/price-history?market=nl&since=YYYY-MM-DD (Netherlands)
 
 The existing price/index.html is used as the template (layout, product images, names,
-and the fit-to-width script are kept). Only prices, differences, sparklines and dates change.
+and the fit-to-width script are kept). Prices, differences, sparklines, the weekly
+move beside each sparkline, and dates are rewritten. The weekly move is the comparison
+price's own change from the window start to the window end (amount and percent). It is
+not the 差额 against the official price. A missing endpoint stays "—"; it is not filled in.
 
 Usage:
   python3 scripts/build_price_page.py                 # fetch live data, write price/index.html
@@ -54,6 +57,40 @@ def fmt(v):
     return f"{v:,.2f}"
 
 
+def week_ends(series):
+    """Return (start, end) for the sparkline window, or None when that move cannot be shown.
+
+    The two prices are the first and last points of the same daily series drawn in the
+    thumbnail. None if the window has fewer than two days, any day is missing, or the
+    start price is 0 (the percent would be undefined). Callers must not substitute
+    another price.
+    """
+    if not series or len(series) < 2 or any(v is None for v in series):
+        return None
+    start, end = series[0], series[-1]
+    if not start:
+        return None
+    return start, end
+
+
+def week_span(ends, start_md=None, end_md=None):
+    """HTML for the weekly comparison-price move: amount and percent, colored like 差额."""
+    if not ends:
+        # One element, no nested span, so a later rebuild can strip it in one match.
+        return '<span class="wk na" title="窗口起点或终点没有比价价">—</span>'
+    start, end = ends
+    tip = f' title="{start_md} {fmt(start)} → {end_md} {fmt(end)}"' if start_md and end_md else ""
+    d = end - start
+    if abs(d) < 0.005:
+        return f'<span class="wk flat"{tip}><b>0.00</b><i>0.0%</i></span>'
+    pct = d / start * 100
+    if d < 0:
+        cls, amt, ps = "down", f"−{fmt(-d)}", f"−{abs(pct):.1f}%"
+    else:
+        cls, amt, ps = "up", f"+{fmt(d)}", f"+{pct:.1f}%"
+    return f'<span class="wk {cls}"{tip}><b>{amt}</b><i>{ps}</i></span>'
+
+
 def spark(sku, market, series):
     n = len(series)
     xs = [3.0 + (94.0 * i / (n - 1)) for i in range(n)] if n > 1 else [50.0]
@@ -70,7 +107,7 @@ def spark(sku, market, series):
         color = "#6b7280"
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     data = ",".join(('%g' % v) for v in series)
-    out = [f'<svg class="sp" width="100" height="22" viewBox="0 0 100 22" data-sku="{sku}" data-market="{market}" data-series="{data}">']
+    out = [f'<svg class="sp" width="80" height="18" viewBox="0 0 100 22" data-sku="{sku}" data-market="{market}" data-series="{data}">']
     if hi != lo:
         out.append(f'<line x1="3" x2="97" y1="{ys[0]:.1f}" y2="{ys[0]:.1f}" stroke="#d1d5db" stroke-width="0.8" stroke-dasharray="2 2"/>')
     out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>')
@@ -158,7 +195,9 @@ def main():
     prods = {p["id"]: p for p in snap["products"]}
 
     # previous dates shown in the template
-    m = re.search(r'比价走势<br>(\d\d-\d\d) → (\d\d-\d\d)</th>', html)
+    m = re.search(r'比价走势(?: · 周增减)?<br>(\d\d-\d\d) → (\d\d-\d\d)</th>', html)
+    if not m:
+        sys.exit("template is missing the 比价走势 header")
     old_de_start, old_end = m.group(1), m.group(2)
 
     missing_notes = {"de": [], "nl": []}
@@ -171,10 +210,13 @@ def main():
             return None
         if market == "de":
             today_price = p.get("price")
-            series = window_series(de["products"].get(sku, {}).get("idealo", []), de_start, end)
+            raw = window_series(de["products"].get(sku, {}).get("idealo", []), de_start, end)
         else:
             today_price = ((p.get("markets") or {}).get("nl") or {}).get("price")
-            series = window_series(nl["products"].get(sku, {}).get("comparison", []), nl_start, end)
+            raw = window_series(nl["products"].get(sku, {}).get("comparison", []), nl_start, end)
+        # Week move is decided on the raw window, before any gap is dropped or replaced.
+        ends = week_ends(raw)
+        series = raw
         if today_price is None:
             problems.append(f"{sku} {market}: no comparison price")
         if any(v is None for v in series):
@@ -185,7 +227,7 @@ def main():
             label = "未公开" if st == "no-public-price" else "未取到"
             brand = BRAND_CN.get(sku.split("-")[0], sku.split("-")[0])
             missing_notes[market].append((sku, brand, st, old_cap))
-        return base, today_price, series, st
+        return base, today_price, series, st, ends
 
     rows = re.findall(r'<tr class="sku">.*?</tr>', html, re.S)
     new_html = html
@@ -196,7 +238,7 @@ def main():
             res = build_market(sku, market, None)
             if res is None:
                 continue
-            base, tp, series, st = res
+            base, tp, series, st, ends = res
             # locate the market block: from the base/miss cell before this svg to the end of the svg cell
             before = new_row[:new_row.find(svg_m.group(0))]
             # cells of this market are the last 4 <td> before the svg
@@ -223,7 +265,10 @@ def main():
                 pct_td = (f'<td class="c"><span class="{cls}">{ps}</span></td>' if cls == "flat"
                           else f'<td class="c"><span class="{cls}"><b>{ps}</b></span></td>')
             block = f'{base_td}<td class="p today">{fmt(tp)}</td>{diff_td}{pct_td}<td class="spc">'
-            new_row = new_row[:start_pos] + block + spark(sku, market, series) + new_row[end_pos + len(svg_m.group(0)):]
+            tail = new_row[end_pos + len(svg_m.group(0)):]
+            tail = re.sub(r'^\s*<span class="wk\b.*?</span>', '', tail, count=1, flags=re.S)
+            start_md = md(de_start.isoformat()) if market == "de" else md(nl_start.isoformat())
+            new_row = new_row[:start_pos] + block + spark(sku, market, series) + week_span(ends, start_md, md(data_day)) + tail
         new_html = new_html.replace(row, new_row, 1)
 
     if problems:
@@ -236,8 +281,12 @@ def main():
     new_html = re.sub(r'官网 \d\d-\d\d<', f'官网 {D}<', new_html)
     new_html = re.sub(r'(今日比价价<br>Idealo )\d\d-\d\d', rf'\g<1>{D}', new_html)
     new_html = re.sub(r'(今日比价价<br>比价 )\d\d-\d\d', rf'\g<1>{D}', new_html)
-    new_html = re.sub(r'比价走势<br>\d\d-\d\d → \d\d-\d\d</th><th class="nls">', f'比价走势<br>{S} → {D}</th><th class="nls">', new_html)
-    new_html = re.sub(r'比价走势<br>\d\d-\d\d → \d\d-\d\d</th>\s*</tr>', f'比价走势<br>{NS} → {D}</th></tr>', new_html)
+    new_html = re.sub(
+        r'比价走势(?: · 周增减)?<br>\d\d-\d\d → \d\d-\d\d(</th><th class="nls">)',
+        rf'比价走势 · 周增减<br>{S} → {D}\1', new_html, count=1)
+    new_html = re.sub(
+        r'比价走势(?: · 周增减)?<br>\d\d-\d\d → \d\d-\d\d(</th>\s*</tr>)',
+        rf'比价走势 · 周增减<br>{NS} → {D}\1', new_html, count=1)
 
     # footer
     def note(market):
@@ -279,6 +328,7 @@ def main():
     foot2 += f"来源：竞品价格监控看板 {data_day} · 样稿 v3 版式，GitHub 自动更新。"
     footer = (f'<footer>口径：基准价 = 官网价（{D} 采集）；今日比价价 = {D} 比价价（德国 Idealo 比价最低价，荷兰 thuisbatterijgids）。'
               f'差额 = 今日比价价相对官网价，表示比价渠道比官网低/高多少，不是一周自身涨跌。'
+              f'周增减 = 比价价从窗口起点到窗口终点的金额与百分比（绿跌、橙涨、灰平），与差额无关；起点或终点没有比价价时为 —。'
               f'缩略图 = 每日比价价，按各 SKU 自身一周最低–最高缩放，只看形状；空心点 = 窗口起点，实心点 = {D}，虚线 = 起点价；荷兰比价自 {NS} 起。'
               f'<br>{foot2}</footer>')
     # Keep the hand-written footnote while the set of missing official prices is unchanged.
@@ -304,6 +354,11 @@ def main():
         ft = re.sub(r'(实心点 = )\d\d-\d\d', rf'\g<1>{D}', ft)
         ft = re.sub(r'(荷兰比价自 )\d\d-\d\d', rf'\g<1>{NS}', ft)
         ft = re.sub(r'(竞品价格监控看板 )\d{4}-\d\d-\d\d', rf'\g<1>{data_day}', ft)
+        if '周增减 =' not in ft:
+            ft = ft.replace(
+                '不是一周自身涨跌。',
+                '不是一周自身涨跌。周增减 = 比价价从窗口起点到窗口终点的金额与百分比（绿跌、橙涨、灰平），与差额无关；起点或终点没有比价价时为 —。',
+                1)
         new_html = new_html[:fm.start()] + ft + new_html[fm.end():]
 
     with open(a.out, "w", encoding="utf-8") as f:
