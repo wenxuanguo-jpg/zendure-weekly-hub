@@ -11,6 +11,8 @@ and the fit-to-width script are kept). Prices, differences, sparklines, the week
 move beside each sparkline, and dates are rewritten. The weekly move is the comparison
 price's own change from the window start to the window end (amount and percent). It is
 not the 差额 against the official price. A missing endpoint stays "—"; it is not filled in.
+The euro gap keeps its green/orange colors. The percent gap is black when it would have
+been green.
 
 Usage:
   python3 scripts/build_price_page.py                 # fetch live data, write price/index.html
@@ -262,14 +264,22 @@ def main():
                 else:
                     cls, ds, ps = "up", f"+{fmt(d)}", f"+{pct:.1f}%"
                 diff_td = f'<td class="c"><span class="{cls}">{ds}</span></td>'
-                pct_td = (f'<td class="c"><span class="{cls}">{ps}</span></td>' if cls == "flat"
-                          else f'<td class="c"><span class="{cls}"><b>{ps}</b></span></td>')
+                # 差额 % that used to be green (down) is normal text black. Euro gap and weekly move keep their colors.
+                pct_cls = "gpct" if cls == "down" else cls
+                pct_td = (f'<td class="c"><span class="{pct_cls}">{ps}</span></td>' if cls == "flat"
+                          else f'<td class="c"><span class="{pct_cls}"><b>{ps}</b></span></td>')
             block = f'{base_td}<td class="p today">{fmt(tp)}</td>{diff_td}{pct_td}<td class="spc">'
             tail = new_row[end_pos + len(svg_m.group(0)):]
             tail = re.sub(r'^\s*<span class="wk\b.*?</span>', '', tail, count=1, flags=re.S)
             start_md = md(de_start.isoformat()) if market == "de" else md(nl_start.isoformat())
             new_row = new_row[:start_pos] + block + spark(sku, market, series) + week_span(ends, start_md, md(data_day)) + tail
         new_html = new_html.replace(row, new_row, 1)
+
+    if ".gpct " not in new_html and ".gpct{" not in new_html:
+        new_html = new_html.replace(
+            ".down { color: #0f7b4f; }",
+            ".down { color: #0f7b4f; } .gpct { color: #1d2433; }",
+            1)
 
     if problems:
         sys.exit("data problems, page not written: " + "; ".join(problems))
