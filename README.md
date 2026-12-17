@@ -4,11 +4,11 @@
 
 | 分区 | 来源 |
 |---|---|
-| 价格情况 | `price/index.html`：逐 SKU 价格趋势样稿 v3 版式（单文件，图片内嵌），屏幕上等比放大到页面宽度 |
+| 价格情况 | `price/index.html`：逐 SKU 价格趋势样稿 v3 版式（单文件，图片内嵌），屏幕上等比放大到页面宽度。各国比价走势后附该周比价价增减（金额与百分比） |
 | 日报情况 | iframe 嵌入 https://wenxuanguo-jpg.github.io/balcony-energy-weekly-review/ |
 | 舆论情况 | iframe 嵌入 https://wenxuanguo-jpg.github.io/zendure-opinion-weekly/ |
 | 认证情况 | iframe 嵌入 https://wenxuanguo-jpg.github.io/cert-matrix/ |
 
 URL hash 可直达：`#price` `#news` `#opinion` `#cert`。
 
-三个 iframe 分区直接读取源站，源站更新后这里自动显示最新内容。价格分区由 `.github/workflows/weekly-price.yml` 每周五 9:00（Asia/Shanghai）运行 `scripts/build_price_page.py`，从公开的 https://plug-in-energy-price-monitor.pages.dev/api/snapshot 与 /api/price-history 重新生成（尚未发布到仓库）。
+三个 iframe 分区直接读取源站，源站更新后这里自动显示最新内容。价格分区由 `.github/workflows/weekly-price.yml` 每周四 09:00（Asia/Shanghai）运行 `scripts/build_price_page.py`，从公开的 https://plug-in-energy-price-monitor.pages.dev/api/snapshot 与 /api/price-history 重新生成。周增减按该国窗口内比价价的起点到终点计算，不改差额口径。
