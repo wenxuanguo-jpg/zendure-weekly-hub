@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三家品牌独立站对比样板 v4 · 安克 Anker SOLIX / EcoFlow / Zendure</title>
+  <style>
+    :root {
+      --ink: #19302d;
+      --deep: #123d3b;
+      --deep-2: #0d2d2c;
+      --text: #1a1f26;
+      --muted: #73817f;
+      --line: #d9e0dc;
+      --canvas: #edf1ef;
+      --paper: #fbfcfa;
+      --white: #ffffff;
+      --brand: #11ae87;
+      --green: #3e8d76;
+      --green-soft: #e2f0eb;
+      --coral: #e5795e;
+      --coral-soft: #f8e7e0;
+      --blue: #4d8195;
+      --blue-soft: #e5eff3;
+      --shadow: 0 14px 32px rgba(24, 48, 47, .05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--canvas);
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    .brand-head { background: #fff; border-bottom: 1px solid var(--line); }
+    .brand-head .inner { max-width: 1180px; margin: 0 auto; padding: 26px 20px; }
+    .brand-head img { display: block; height: 44px; width: auto; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--coral-soft); color: #9a4a35; font-size: 12px; font-weight: 600;
+    }
+    h1 { margin: 14px 0 8px; font-size: 26px; letter-spacing: -0.02em; color: var(--deep-2); }
+    .sub { color: var(--muted); margin: 0 0 20px; max-width: 980px; }
+    .market-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 16px; }
+    .market-switch { display: inline-flex; border: 1px solid var(--line); background: #fff; border-radius: 10px; overflow: hidden; }
+    .market-switch button {
+      min-height: 36px; padding: 0 18px; border: 0; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+    .market-switch button.active { background: var(--deep); color: #fff; }
+    .market-view[hidden] { display: none; }
+    .view-title { margin: 6px 0 6px; font-size: 21px; color: var(--deep-2); letter-spacing: -0.01em; }
+    .scope-note { margin: 0 0 16px; color: var(--muted); font-size: 13px; max-width: 1040px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 22px 18px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--deep); display: flex; align-items: center; gap: 10px; }
+    .card h2 .count { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(17,174,135,.15); flex: 0 0 auto; }
+    .key-points { margin: 0; padding-left: 18px; }
+    .key-points li { margin: 7px 0; }
+    .key-points strong { color: var(--deep-2); }
+    .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; }
+    th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; padding: 12px 13px; text-align: left; overflow-wrap: anywhere; }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    th { background: #f3f7f5; color: var(--deep); font-size: 13px; }
+    th .sku { display: block; font-weight: 500; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    col.c-dim { width: 150px; }
+    td ul, td.dim ul { margin: 0; padding-left: 16px; }
+    td li { margin: 0 0 6px; }
+    td li:last-child { margin-bottom: 0; }
+    td.dim { background: #f8fbf9; font-weight: 700; color: var(--deep); }
+    td.dim .no { display: inline-block; color: var(--brand); margin-right: 4px; }
+    td.dim .sub-dim { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; margin-top: 4px; line-height: 1.45; }
+    .srcs { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+    .srcs a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(62,141,118,.35); margin-right: 2px; white-space: nowrap; }
+    .srcs a:hover { color: var(--deep); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 1px; white-space: nowrap; line-height: 1.6; }
+    td.dim .tag, .tl .tag { margin: 4px 0 0; }
+    .tag-new { background: var(--green-soft); color: var(--green); }
+    .tag-neu { background: var(--deep); color: #fff; letter-spacing: .04em; }
+    .tag-warn { background: var(--coral-soft); color: #9a4a35; }
+    .tag-info { background: var(--blue-soft); color: var(--blue); }
+    .muted { color: var(--muted); }
+    strong { color: var(--deep-2); }
+    /* timeline */
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tl { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; display: flex; flex-direction: column; }
+    .tl .brand { font-size: 13px; font-weight: 700; color: var(--deep); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tl .dates { font-size: 22px; font-weight: 800; color: var(--deep-2); margin: 8px 0 2px; letter-spacing: -0.01em; }
+    .tl .dates small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+    .tl .name { font-weight: 700; color: var(--green); margin-bottom: 8px; }
+    .tl ul { margin: 0; padding-left: 16px; }
+    .tl li { margin: 0 0 5px; }
+    .tl .extra { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .tl .extra .h { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .conflict { margin-top: 10px; background: var(--coral-soft); color: #7d3c2b; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+    .below { margin-top: 14px; }
+    .trim { background: #fff; border: 1px dashed #c5d1cc; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .trim .t { font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+    .trim ul { margin: 0; padding-left: 18px; }
+    .trim li { margin: 3px 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 12px; color: var(--muted); margin: -4px 0 14px; }
+    .foot { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) { .timeline { grid-template-columns: 1fr; } table { min-width: 900px; } }
+
+    /* gift power */
+    .gp { margin-top: 6px; }
+    .gp-claim { margin: 2px 0 8px; }
+    .gp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gp-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+    .gp-item .m { font-weight: 700; color: var(--deep); font-size: 13px; margin-bottom: 2px; }
+    .gp-item .r { font-size: 13px; }
+    .gp-item .r b { color: var(--deep-2); font-variant-numeric: tabular-nums; }
+    .gp-item .r .pct { color: var(--green); font-weight: 800; }
+    .tl .gp-foot { margin-top: 10px; padding: 8px 10px; background: var(--green-soft); border-radius: 10px; font-size: 12.5px; }
+    .tl .gp-foot .m { font-weight: 700; color: var(--deep); }
+    .tl .gp-foot b { color: var(--deep-2); font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) { .gp-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="brand-head">
+    <div class="inner">
+      <img src="data:image/png;base64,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" alt="ZENDURE · The Global Pioneer of Plug-in HEMS" width="1029" height="204" />
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="badge">样板 v4 · 独立页面 · 德荷摸底 2026-12-22 17:45–18:10 · 英国摸底 18:25–18:45（北京时间）</div>
+    <h1>三家品牌独立站对比</h1>
+    <p class="sub">安克 Anker SOLIX、EcoFlow、Zendure 三家品牌独立站的促销、安装、能源服务、售前、履约与上新对比。全部直接平铺展示，按市场切换查看。</p>
+
+    <div class="market-bar">
+      <div class="market-switch" role="group" aria-label="市场">
+        <button type="button" class="active" data-market="de" aria-pressed="true">德国 DE</button>
+        <button type="button" data-market="nl" aria-pressed="false">荷兰 NL</button>
+        <button type="button" data-market="uk" aria-pressed="false">英国 UK</button>
+      </div>
+      <span class="sub" style="margin:0">切换后只显示当前市场的独立站对比</span>
+    </div>
+
+    <section class="market-view" id="view-de">
+      <h2 class="view-title">德国站 · 三家品牌独立站对比</h2>
+      <p class="scope-note">摸底时间：2026-12-22 17:45–18:10（北京时间）。对比范围：安克 Anker SOLIX（ankersolix.com/de）、EcoFlow（de.ecoflow.com）、Zendure（zendure.de）三家独立站，不含 Marstek。口径：只浏览首页、导航、页脚、活动页和商品页，没有加购、下单或填写信息；页面上没写的内容标「未核实」。</p>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>德国站核心结论</h2>
+        <ul class="key-points">
+          <li><strong>活动与赠品力度</strong>
+            <div class="gp">
+              <div class="gp-claim">活动页宣称最高折扣：EcoFlow <strong>55%</strong> · Zendure <strong>45%</strong> · 安克 <strong>25%</strong></div>
+              <div class="gp-grid">
+                <div class="gp-item"><div class="m">安克 Solarbank 4 E5000 Pro</div><div class="r">现价 <b>1.499 €</b></div><div class="r">赠 Smart Meter Gen 2 <b>99 €</b></div><div class="r">赠品占现价 <span class="pct">6.6%</span></div><div class="r">扣除赠品折算价 <b>1.400 €</b></div></div>
+                <div class="gp-item"><div class="m">EcoFlow STREAM AC 5000</div><div class="r">现价 <b>1.399 €</b></div><div class="r">赠 Smart Meter Dual CT <b>129 €</b> <span class="tag tag-warn">德国结算页未确认</span></div><div class="r">含赠品占现价 <span class="pct">9.2%</span>，折算价 <b>1.270 €</b></div><div class="r">不计赠品 <span class="pct">0%</span>，折算价 <b>1.399 €</b></div></div>
+                <div class="gp-item"><div class="m">Zendure SolarFlow 3000 Mix AC+</div><div class="r">现价 <b>1.699 €</b></div><div class="r">赠 Smart Meter D0 <b>99 €</b>（结算页单列）</div><div class="r">赠品占现价 <span class="pct">5.8%</span></div><div class="r">扣除赠品折算价 <b>1.600 €</b></div></div>
+              </div>
+            </div>
+          </li>
+          <li><strong>付费安装</strong>：安克有 799 € 的套餐（Wieland 插座安装 + 代办并网申报）；EcoFlow 有 4 档认证安装服务，从单独的审批申请 399 € 到含 Gateway 的安装 899 €；Zendure 德国站没有面向消费者的付费安装，阳台方案页主打「不用电工，自己装」。</li>
+          <li><strong>电力零售</strong>：只有 Zendure 自己卖动态电价 ZenWave，基本费 4,99 €/月，服务费 0,0159 €/kWh；安克和 EcoFlow 只做动态电价适配，没有自营电价。</li>
+          <li><strong>圣诞活动与起止时间</strong>：安克德国 22.–27. Dezember，最高 -25%；EcoFlow 德国 21.–31. Dezember 2026，最高 55%，另有 14.–31. Dezember 的积分周；Zendure 德国 9.–31. Dez.，最高 45%。EcoFlow 活动页底部条款仍写 12 月 1–13 日，与页面顶部日期对不上，应为旧条款未换。</li>
+          <li><strong>安装商体系</strong>：安克有安装商招募页（围绕户用储能 X1）和合作伙伴 Solarcan；EcoFlow 家储站有「Installateure」安装商专区；Zendure 有面向安装商的 ZenPro App 和 VIP 安装商 EV Charger 奖励，德国站页脚没有面向消费者的安装商查找入口。</li>
+          <li><strong>推荐返现</strong>：安克（推荐人最高 150 € 返现）和 EcoFlow（好友 10% 折扣、推荐人 5% 返现加赠品）都有消费者推荐；Zendure 德国站页脚只看到 Affiliate 联盟推广入口。</li>
+          <li><strong>近期上新</strong>：Zendure 导航新增 EVFlow 充电桩和「Dach-PV」，都标 NEU；安克导航新增 Solarbank Max（标 NEU）；EcoFlow 的认证安装服务 2026-08-28 上架，STREAM AC 5000 于 2026-08-30 发布。</li>
+        </ul>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>当前圣诞活动与时间轴（截至 2026-12-22）</h2>
+        <div class="timeline">
+          <div class="tl">
+            <div class="brand"><span>安克 Anker SOLIX</span><span class="tag tag-info">德国</span></div>
+            <div class="dates">22.–27. Dezember</div>
+            <div class="name">Weihnachts-Sale</div>
+            <ul>
+              <li>最高 <strong>-25%</strong>；「还有精美赠品」</li>
+              <li>Solarbank 4 E5000 Pro 送 Smart Meter Gen 2</li>
+              <li>Solarbank Max 两台同买立减 150 €</li>
+              <li>首页主横幅写 22.–27. Dezember；另一横幅写 8.–27. Dezember（最高 -24%，便携电源）</li>
+              <li>倒计时约 5 天 13 小时，与 12 月 27 日结束吻合</li>
+            </ul>
+            <div class="extra">
+              <div class="h">活动条款</div>
+              <ul><li>活动页有「AGB」入口，条款内容未展开，条款里的日期 <span class="tag tag-warn">未核实</span></li></ul>
+            </div>
+            <div class="gp-foot">同档型号 Solarbank 4 E5000 Pro：现价 <b>1.499 €</b> · 赠品 <b>99 €</b> · 赠品占比 <b>6.6%</b> · 折算价 <b>1.400 €</b></div>
+            <div class="srcs">来源：<a href="https://www.ankersolix.com/de/" target="_blank" rel="noopener">安克首页</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher-angebote-bms" target="_blank" rel="noopener">活动页</a></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>EcoFlow</span><span class="tag tag-info">德国</span></div>
+            <div class="dates">21.–31. Dezember 2026</div>
+            <div class="name">STREAM Serie Weihnachtsaktion</div>
+            <ul>
+              <li>最高 <strong>55%</strong> 折扣</li>
+              <li>会员专享赠品：STREAM 5000 + 4 板送电表和挂钩，赠品价值 327 €</li>
+            </ul>
+            <div class="conflict"><strong>条款日期冲突：</strong>页面底部条款写 12 月 1 日 09:00 至 12 月 13 日 09:00（中欧时间），与顶部「21.–31. Dezember 2026」对不上，应为旧条款没换。</div>
+            <div class="extra">
+              <div class="h">同期玩法</div>
+              <ul>
+                <li>Weihnachtsaktion × EcoCredits Woche：<strong>14.–31. Dezember 2026</strong>，套装更省，积分最高 2.5 倍</li>
+                <li>签到领券：条款写 12 月 14–19 日</li>
+              </ul>
+            </div>
+            <div class="gp-foot">同档型号 STREAM AC 5000：现价 <b>1.399 €</b> · 赠品 <b>129 €</b> <span class="tag tag-warn">德国结算页未确认</span> · 含赠品占比 <b>9.2%</b> · 折算价 <b>1.270 €</b></div>
+            <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a> · <a href="https://de.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>Zendure</span><span class="tag tag-info">德国</span></div>
+            <div class="dates">9.–31. Dez.</div>
+            <div class="name">Weihnachts Deals / Warme Weihnachts-Deals</div>
+            <ul>
+              <li>最高 <strong>45%</strong> 折扣；免费赠品（横幅 €99 / €118）</li>
+              <li>2400 AC+ 送 D0 电表；2400 Pro 套装送支架</li>
+              <li>页面倒计时结束时间 2026/12/31 24:00</li>
+            </ul>
+            <div class="extra">
+              <div class="h">同期活动</div>
+              <ul>
+                <li>PowerHub 赠送 + VIP 安装商 EV Charger 奖励：<strong>2026-11-02 至 2027-01-04</strong></li>
+                <li>Mix 系列免费运输保障：<strong>2026-11-10 至 2027-01-04</strong></li>
+                <li>ZenWave 限时套餐：最多再省 390 €，期限 <span class="tag tag-warn">未核实</span></li>
+              </ul>
+            </div>
+            <div class="gp-foot">同档型号 SolarFlow 3000 Mix AC+：现价 <b>1.699 €</b> · 赠品 <b>99 €</b> · 赠品占比 <b>5.8%</b> · 折算价 <b>1.600 €</b></div>
+            <div class="srcs">来源：<a href="https://www.zendure.de/" target="_blank" rel="noopener">Zendure 首页</a> · <a href="https://www.zendure.de/pages/sale" target="_blank" rel="noopener">活动页</a> · <a href="https://www.zendure.de/pages/zendure-aktionshinweise" target="_blank" rel="noopener">赠送条款</a></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="legend">
+        <span><span class="tag tag-new">新挖到</span> 本次摸底新拆出的对比点</span>
+        <span><span class="tag tag-neu">NEU</span> 站点导航上的上新标记</span>
+        <span><span class="tag tag-warn">未核实</span> 页面没写或本次没能确认</span>
+        <span>每行底部为该对比点的来源链接</span>
+      </div>
+
+      <!-- 1 -->
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>1. 促销活动<span class="count">4 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">1</span>当前圣诞活动<span class="sub-dim">名称、折扣、起止时间、倒计时</span></td>
+                <td><ul>
+                  <li>Weihnachts-Sale，最高 <strong>-25%</strong></li>
+                  <li>首页主横幅 <strong>22.–27. Dezember</strong></li>
+                  <li>倒计时约 5 天 13 小时，与 12 月 27 日结束吻合</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/" target="_blank" rel="noopener">首页</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher-angebote-bms" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>STREAM Serie Weihnachtsaktion，最高 <strong>55%</strong></li>
+                  <li><strong>21.–31. Dezember 2026</strong></li>
+                  <li>积分周 14.–31. Dezember 2026</li>
+                  <li>底部条款日期与顶部不一致 <span class="tag tag-warn">条款冲突</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>Weihnachts Deals，最高 <strong>45%</strong></li>
+                  <li>横幅 <strong>9.–31. Dez.</strong></li>
+                  <li>页面倒计时结束时间 2026/12/31 24:00</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/sale" target="_blank" rel="noopener">活动页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">2</span>赠品机制<span class="sub-dim">送什么、价值多少、有没有条件</span></td>
+                <td><ul>
+                  <li>Solarbank 4 E5000 Pro 商品页：单机或套装赠 Smart Meter Gen 2（三相），标 GRATIS，价值 <strong>99 €</strong></li>
+                  <li>带 BP5000 扩展电池 + 4/8/12 块 500 W 板的套装：赠 Smart Meter + Solarbank 存钱罐</li>
+                  <li>活动页写「还有精美赠品」，但没有逐项列出</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/products/ae103" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher-angebote-bms" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>STREAM 活动页：「会员专享圣诞套装与赠品」</li>
+                  <li>STREAM 5000 + 4 × 500 W：赠 Smart Meter Dual CT + 2 × 阳台挂钩套件，<strong>赠品价值 327 €</strong></li>
+                  <li>首页 RIVER 260 Gen4：最高省 50 € + 2.5 倍 EcoCredits + 2 件赠品</li>
+                  <li>STREAM AC 5000 商品页仍挂着旧赠品条款（订阅用户 9 月 15 日前下单送充电宝），已过期 <span class="tag tag-warn">旧条款</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a> · <a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a> · <a href="https://de.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>首页横幅：Gratis-Geschenk，€99 / €118</li>
+                  <li>活动页：「免费赠品，送完即止」</li>
+                  <li>2400 Pro 套装赠光伏支架；2400 AC+ 赠 Smart Meter D0</li>
+                  <li>1600 AC+：「加 1 € 得赠品，清仓」</li>
+                  <li>3000 Mix AC+ 商品变体 SKU 带 giftD0，说明含 D0 电表赠品</li>
+                  <li>另有 PowerHub 赠送活动，需在 App 里申请</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/" target="_blank" rel="noopener">首页</a> · <a href="https://www.zendure.de/pages/sale" target="_blank" rel="noopener">活动页</a> · <a href="https://www.zendure.de/products/solarflow-3000-mix-ac" target="_blank" rel="noopener">商品页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">3</span>活动条款页 <span class="tag tag-new">新挖到</span><span class="sub-dim">条款日期、叠加规则、赠品退货规则</span></td>
+                <td><ul>
+                  <li>活动页有「AGB」入口</li>
+                  <li>本次没有展开条款内容，条款里的日期 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher-angebote-bms" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>STREAM 活动页底部有完整的「STREAM Serie Weihnachtsaktion – Geschäftsbedingungen」</li>
+                  <li>条款日期：12 月 1 日 09:00 至 12 月 13 日 09:00（中欧时间）；签到活动 12 月 14–19 日；与顶部「21.–31. Dezember 2026」对不上 <span class="tag tag-warn">旧条款</span></li>
+                  <li>积分兑换折扣：STREAM Ultra X 最高 5%、AC Pro 最高 8%</li>
+                  <li>STREAM 系列阶梯满减：满 2.599 € 减 100 €，满 2.999 € 减 250 €</li>
+                  <li>每单只能用一个优惠</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>活动页底部有「Allgemeine Angebotsbedingungen」</li>
+                  <li>赠品限量、先到先得；赠品可能比主机晚到</li>
+                  <li>赠品发出后不退不换</li>
+                  <li>「加 1 € 得赠品」只限从活动页加购的订单</li>
+                  <li>另有单独的 PowerHub / EV Charger 赠送条款页</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/sale" target="_blank" rel="noopener">活动页</a> · <a href="https://www.zendure.de/pages/zendure-aktionshinweise" target="_blank" rel="noopener">赠送条款</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">4</span>玩法型活动 <span class="tag tag-new">新挖到</span><span class="sub-dim">签到领券、积分加倍、抽奖、晒单</span></td>
+                <td><ul>
+                  <li>德国站没有看到类似玩法</li>
+                  <li>「Voordeelkalender」（优惠日历）只在安克荷兰活动页看到</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/nl/balkoncentrale-met-opslagaanbiedingen-bms" target="_blank" rel="noopener">荷兰活动页</a></div></td>
+                <td><ul>
+                  <li>「圣诞行动 × EcoCredits 周」：12 月 14–31 日，套装更省，积分最高 2.5 倍</li>
+                  <li>签到领券：条款写 12 月 14–19 日，每天一张券，例如 STREAM 系列满 499 € 减 20 €</li>
+                  <li>晒圣诞时刻赢 STREAM Max</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a> · <a href="https://de.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>PowerHub 赠送需在 App 的「Profil」里申请兑换，属于 App 内兑换玩法</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/zendure-aktionshinweise" target="_blank" rel="noopener">赠送条款</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="card section-card">
+        <h2><span class="dot"></span>2. 安装与电工<span class="count">3 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">5</span>官方付费安装服务<span class="sub-dim">套餐、价格、服务范围、是否含并网申请</span></td>
+                <td><ul>
+                  <li>商品页有「Installation gewünscht?」加购项：<strong>「Wieland-Anschluss: Installation und Netzanmeldung」799 €</strong></li>
+                  <li>服务范围：检查或新装单独回路（最多 10 m 线）、安装 Wieland 插座、安装 Smart Meter、配置 App、<strong>代为向电网运营商做并网申报</strong></li>
+                  <li>不含：配电箱改造、钻孔、现有光伏整改</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/products/ae103" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ankersolix.com/de/products/installation-ae103" target="_blank" rel="noopener">安装服务页</a></div></td>
+                <td><ul>
+                  <li>商品页有「Zertifizierter Installationsservice」加购，共 4 档：</li>
+                  <li>Gateway 安装基础包（不含 Gateway，含审批申请）：<strong>899 €</strong>（原价 999 €）</li>
+                  <li>Wieland 安装基础包 + Wieland 插座和连接线（含审批申请）：<strong>629 €</strong>（原价 679 €）</li>
+                  <li>Gateway 安装基础包（不含审批申请）：<strong>499 €</strong>（原价 699 €）</li>
+                  <li>单独的审批申请服务：<strong>399 €</strong></li>
+                  <li>承诺：收货后 5 个工作日内联系；安装问题免费返工；服务商爽约赔 100 €</li>
+                  <li>上门费通常 100 €；结算时输入邮编确认是否覆盖，写明覆盖德国大部分地区</li>
+                  <li>安装服务商品 <strong>2026-08-28</strong> 上架</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/products/gen-3-installation-service" target="_blank" rel="noopener">安装服务页</a> · <a href="https://de.ecoflow.com/pages/ecoflow-installation-terms-conditions" target="_blank" rel="noopener">安装条款</a> · <a href="https://de.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>德国站没有找到面向消费者的付费安装服务</li>
+                  <li>阳台方案页主打「Eigenständige Installation ohne Elektriker」（不用电工，自己装）</li>
+                  <li>3000 Mix AC+ 商品页只说明：3 kW 运行需要单独回路</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/balkonkraftwerk" target="_blank" rel="noopener">阳台方案页</a> · <a href="https://www.zendure.de/products/solarflow-3000-mix-ac" target="_blank" rel="noopener">商品页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">6</span>安装合作伙伴 / 安装商体系<span class="sub-dim">安装商入口、安装商 App、培训认证</span></td>
+                <td><ul>
+                  <li>页脚有「Werde Installationspartner」，内容围绕户用储能 X1 的安装商招募</li>
+                  <li>安装商 App（Anker SOLIX Professional）、云端运维平台、Anker SOLIX Academy 培训与认证、视频和文档库</li>
+                  <li>支持中心首页分「我是用户」和「我是安装商」两个入口</li>
+                  <li>Solarbank 4 商品页 FAQ：可委托官方合作伙伴 <strong>Solarcan</strong> 做安装加申报的全套服务（仅德国），也可以自己找当地电工</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/installer-hes" target="_blank" rel="noopener">安装商页</a> · <a href="https://support.ankersolix.com/de/s/" target="_blank" rel="noopener">支持中心</a> · <a href="https://www.ankersolix.com/de/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>家储站 energy.ecoflow.com/de 顶部导航有「Installateure」</li>
+                  <li>面向安装商的支持：本地支持、上门服务补贴、长期质保、在 EcoFlow Pro App 里按安装量积 EcoCredit</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/de" target="_blank" rel="noopener">家储站</a></div></td>
+                <td><ul>
+                  <li>面向安装商的 <strong>ZenPro App</strong>：安装商可代客户上传购买凭证和序列号，申领 PowerHub 赠品</li>
+                  <li>「VIP 先锋白名单」安装商完成 PowerHub 安装并上传照片或视频后，可获赠 EV Charger</li>
+                  <li>德国站页脚没有面向消费者的安装商查找入口</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/zendure-aktionshinweise" target="_blank" rel="noopener">赠送条款</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">7</span>超 800 W 的合规说明 <span class="tag tag-new">新挖到</span><span class="sub-dim">需要电工、单独回路、向电网运营商申报</span></td>
+                <td><ul>
+                  <li>FAQ：输出超过 800 W 必须由有资质的电工安装，并向电网运营商申报</li>
+                  <li>用户自己在 MaStR 注册</li>
+                  <li>PluginPower 2.0 通过 TÜV Rheinland 认证</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/products/ae103" target="_blank" rel="noopener">商品页 FAQ</a></div></td>
+                <td><ul>
+                  <li>要达到更高输出功率，接入配电箱必须由持证专业人员或合格电工完成</li>
+                  <li>超过 800 W 的安装需要智能电表或兼容的单向电表</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://de.ecoflow.com/pages/ecoflow-installation-terms-conditions" target="_blank" rel="noopener">安装条款</a></div></td>
+                <td><ul>
+                  <li>3000 Mix AC+ 商品页：德国默认 800 W</li>
+                  <li>要 3 kW 运行需要单独回路，该回路上不能接其他设备</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/products/solarflow-3000-mix-ac" target="_blank" rel="noopener">商品页</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="card section-card">
+        <h2><span class="dot"></span>3. 能源服务<span class="count">3 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">8</span>电力零售<span class="sub-dim">品牌自己卖不卖电</span></td>
+                <td><ul>
+                  <li><strong>没有自营电价</strong></li>
+                  <li>有「动态电价」专题页，内容是教用户自己装智能电表、选当地动态电价供应商，并说明 Solarbank 如何配合</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher/dynamischer-stromtarif" target="_blank" rel="noopener">动态电价专题</a></div></td>
+                <td><ul>
+                  <li><strong>没有找到自营电价</strong></li>
+                  <li>STREAM AC 5000 商品页写兼容 Tibber 等第三方电表，智能模式支持动态电价</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li><strong>有自己的动态电价 ZenWave</strong></li>
+                  <li>基本费 4,99 €/月，服务费 0,0159 €/kWh，按月可取消，100% 认证绿电</li>
+                  <li>限时免费安装智能电表；在 Zendure App 里签约，大约 2 周内完成切换</li>
+                  <li>可自动申请可控负荷（储能、充电桩、热泵）的电网费减免，页面称每年省 110–190 €</li>
+                  <li>限时套餐「最多再省 390 €」：买 2400 Pro、2400 AC+ 或 1600 AC+，送一段时间的基本费；套餐期限 <span class="tag tag-warn">未核实</span></li>
+                  <li>3000 Mix AC+ 商品页的变体上有「ZenWave-Pack」标签</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/zenwave-dynamischer-stromtarif" target="_blank" rel="noopener">ZenWave 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">9–10</span>动态电价适配、HEMS 与智能家居<span class="sub-dim">电价数据源、AI 调度、AI 助手、HA / Homey / Matter</span></td>
+                <td><ul>
+                  <li>PowerOS 页面：AI 语音助手 Anka，可用自然语言设定用电策略</li>
+                  <li>接入全球 870 多个动态电价 API</li>
+                  <li>能识别负电价并立即开始充电</li>
+                  <li>官方接入 Home Assistant 和 Homey</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/anker-poweros" target="_blank" rel="noopener">PowerOS 页</a></div></td>
+                <td><ul>
+                  <li>智能 EcoFlow HEMS；PowerInsight 支持 Matter</li>
+                  <li>支持动态电价调度</li>
+                  <li>STREAM AC 5000 兼容 Shelly、HomeWizard、Everhome、Tibber、Homey 等第三方电表</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/de/home-energy-ecosystem" target="_blank" rel="noopener">能源生态页</a> · <a href="https://de.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>AI HEMS 页面：ZenKI 结合实时电价、天气预报和用电习惯调度，称最高节省 73%</li>
+                  <li>接入 32 个欧洲市场、700 多家供应商（同页另一处写 840+）</li>
+                  <li>三种模式：ZENKI、Auto、Expert</li>
+                  <li>支持 Tesla Model 3/Y，有语音助手</li>
+                  <li>首页展示 Home Assistant 集成和 GitHub 开源</li>
+                  <li>3000 Mix AC+ 主打 HEMS 2.0</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/hems" target="_blank" rel="noopener">HEMS 页</a> · <a href="https://www.zendure.de/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">11</span>充电桩 / 电动车充电 <span class="tag tag-new">新挖到</span></td>
+                <td><ul>
+                  <li>X1 安装商页面提到 EV Charger</li>
+                  <li>页脚有 V1 Smart EV Charger 的 AFIR 合规声明</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/installer-hes" target="_blank" rel="noopener">安装商页</a></div></td>
+                <td><ul>
+                  <li>家储站有 PowerPulse 2X 充电方案</li>
+                  <li>STREAM Gateway 页面写可配合 PowerPulse 做智能充电</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/de" target="_blank" rel="noopener">家储站</a> · <a href="https://de.ecoflow.com/products/stream-gateway" target="_blank" rel="noopener">Gateway 页</a></div></td>
+                <td><ul>
+                  <li>导航新增「NEU EVFlow AC Smart Wallbox」 <span class="tag tag-neu">NEU</span></li>
+                  <li>售价 <strong>499 €</strong>（原价 599 €）</li>
+                  <li>帮助中心最新文章大多是 EVFlow 教程</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/" target="_blank" rel="noopener">首页</a> · <a href="https://www.zendure.de/pages/sale" target="_blank" rel="noopener">活动页</a> · <a href="https://support.zendure.com/portal/de/home" target="_blank" rel="noopener">帮助中心</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="card section-card">
+        <h2><span class="dot"></span>4. 答疑与售前<span class="count">6 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">12</span>帮助中心的结构<span class="sub-dim">是否区分用户和安装商</span></td>
+                <td><ul>
+                  <li>「Smarte Hilfe」（support.ankersolix.com），分用户和安装商</li>
+                  <li>另有阳台电站 FAQ 页，附邮箱和电话 +49 800 0002522（工作日 9–17 点）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://support.ankersolix.com/de/s/" target="_blank" rel="noopener">支持中心</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk_kundenservice" target="_blank" rel="noopener">客服页</a></div></td>
+                <td><ul>
+                  <li>Support / FAQ 页，按产品列出</li>
+                  <li>推荐搜索里有 STREAM AC 5000、STREAM Gateway</li>
+                  <li>电话 0800 0002566（工作日 9–17 点）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ecoflow.com/de/support/faq" target="_blank" rel="noopener">FAQ 页</a> · <a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul>
+                  <li>「Zendure Hilfe-Center」</li>
+                  <li>有知识库、工单和热门文章</li>
+                  <li>电话 +49 800 627 3067</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://support.zendure.com/portal/de/home" target="_blank" rel="noopener">帮助中心</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">13</span>选型工具<span class="sub-dim">选型助手、收益计算器、对比页、小测验</span></td>
+                <td><ul>
+                  <li>阳台电站选型助手：按安装位置、人数、用电量、是否要储能来推荐</li>
+                  <li>产品对比页</li>
+                  <li>小测验</li>
+                  <li>电费计算器</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/balkonkraftwerk-auswahlhilfe" target="_blank" rel="noopener">选型助手</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk-speicher-vergleich" target="_blank" rel="noopener">对比页</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk_stromkosten" target="_blank" rel="noopener">电费计算器</a></div></td>
+                <td><ul>
+                  <li>节能计算器</li>
+                  <li>首页有「Hilfe bei der Auswahl」和「Welche Lösung ist die Richtige für mich?」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy-calculator.ecoflow.com/de/de/bkw" target="_blank" rel="noopener">节能计算器</a> · <a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul>
+                  <li>3000 Mix AC+ 商品页内有「按年用电量选 Mix 方案」</li>
+                  <li>对比页目前只对比老款便携电源 SuperBase，参考价值低</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/products/solarflow-3000-mix-ac" target="_blank" rel="noopener">商品页</a> · <a href="https://www.zendure.de/pages/compare-product" target="_blank" rel="noopener">对比页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">14</span>政策与补贴指南 <span class="tag tag-new">新挖到</span><span class="sub-dim">MaStR 注册、地区补贴、0% 增值税</span></td>
+                <td><ul>
+                  <li>MaStR 注册分步教程</li>
+                  <li>地区补贴汇总页（页面标注 2024-01-02，内容偏旧）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/balkonkraftwerk-registrierung-im-marktstammdatenregister" target="_blank" rel="noopener">MaStR 教程</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk_zuschuesse_regional" target="_blank" rel="noopener">补贴页</a></div></td>
+                <td><ul>
+                  <li>阳台电站补贴汇总页（标注 2024 年 11 月）</li>
+                  <li>0% 增值税商品专页</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/balkonkraftwerk-forderung" target="_blank" rel="noopener">补贴页</a> · <a href="https://de.ecoflow.com/pages/0-vat-products" target="_blank" rel="noopener">0% 增值税页</a></div></td>
+                <td><ul>
+                  <li>阳台电站注册指南页</li>
+                  <li>0% 增值税说明页</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/balkonkraftwerk-anmelden" target="_blank" rel="noopener">注册指南</a> · <a href="https://www.zendure.de/pages/mehrwertsteuerbefreiung-fur-photovoltaik-artikel" target="_blank" rel="noopener">0% 增值税页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">15</span>博客 / 知识内容<span class="sub-dim">更新频率、选题方向</span></td>
+                <td><ul>
+                  <li>博客 sitemap 里德国有 1,072 篇，但 lastmod 全是当天，看不出真实发布时间</li>
+                  <li>更新频率 <span class="tag tag-warn">未核实</span></li>
+                  <li>首页展示的文章偏旧（例如 Solarpaket I）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/blogs" target="_blank" rel="noopener">博客</a></div></td>
+                <td><ul>
+                  <li>博客在 www.ecoflow.com/de/blog</li>
+                  <li>本次没有逐篇核对更新时间 <span class="tag tag-warn">未核实</span></li>
+                </ul></td>
+                <td><ul>
+                  <li>博客 sitemap 共 256 篇</li>
+                  <li>最近更新在 12 月 15–16 日</li>
+                  <li>选题：什么时候可以换电力供应商、阳台电站功率上限、VDE 规定、EEG 2027 新规、EVFlow 产品指南</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/blogs/news" target="_blank" rel="noopener">博客</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">16</span>售前咨询入口 <span class="tag tag-new">新挖到</span><span class="sub-dim">在线聊天、专家咨询、电话热线</span></td>
+                <td><ul>
+                  <li>右下角有客服头像入口</li>
+                  <li>实际响应方式 <span class="tag tag-warn">未核实</span></li>
+                </ul></td>
+                <td><ul>
+                  <li>导航里的账户菜单有「Mit Experten chatten」（和专家聊）</li>
+                  <li>页面有在线聊天入口</li>
+                  <li>实际响应方式 <span class="tag tag-warn">未核实</span></li>
+                </ul></td>
+                <td><ul>
+                  <li>帮助中心以工单为主，另有热线和邮箱</li>
+                  <li>实际响应方式 <span class="tag tag-warn">未核实</span></li>
+                </ul></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">17</span>社区与用户故事 <span class="tag tag-new">新挖到</span><span class="sub-dim">论坛、Facebook 群组、用户故事、开源</span></td>
+                <td><ul>
+                  <li>community.anker.com</li>
+                  <li>「Solarbank-Moment」用户故事页</li>
+                  <li>首页有大量用户评论</li>
+                </ul></td>
+                <td><ul>
+                  <li>EcoFlow Forum、Community</li>
+                  <li>圣诞页有用户故事和「Story einreichen」投稿入口</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a></div></td>
+                <td><ul>
+                  <li>Facebook 群组「Zendure SolarFlow Group」</li>
+                  <li>Community-Galerie 用户作品页</li>
+                  <li>GitHub（Zendure-HA）</li>
+                </ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="card section-card">
+        <h2><span class="dot"></span>5. 转化与履约<span class="count">5 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">18</span>支付与分期说明页</td>
+                <td><ul>
+                  <li>商品页和活动页都写「4,54% eff. Zins für 60 Monate」</li>
+                  <li>分期说明页仍保留「30. Juni bis 20. Juli」的旧活动，以及 36 期常规有效年利率 3,51% 的说明</li>
+                  <li><strong>安克德国目前没有 36 期免息承诺</strong></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/finanzierungsplan" target="_blank" rel="noopener">分期说明页</a></div></td>
+                <td><ul>
+                  <li>首页写「0% 利率最长 36 期」</li>
+                  <li>STREAM AC 5000 商品页顶部写「0% eff. Zins für 36 Monate」</li>
+                  <li>页脚有 Klarna 说明页和 Consors Finanz 分期页</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul>
+                  <li>页脚写「Jetzt kaufen, später bezahlen」（先买后付）</li>
+                  <li>商品页有 Klarna 分期组件</li>
+                  <li>具体期数和利率见之前的结算对比，本次没有重新展开</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">19</span>会员与积分</td>
+                <td><ul>
+                  <li>AnkerCredits：注册送 500；100 积分 = 1 €</li>
+                  <li>活动页写最多免费拿 1.600 积分，满 1.000 € 可抵 16 €</li>
+                  <li>学生和教师折扣（Student Beans）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/ankercredits" target="_blank" rel="noopener">积分页</a></div></td>
+                <td><ul>
+                  <li>EcoCredits：注册送 500，价值 25 €</li>
+                  <li>圣诞期间最高 2.5 倍</li>
+                  <li>邮件订阅首单 5% 折扣</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a></div></td>
+                <td><ul>
+                  <li>ZenWatts：在 App 里做任务赚积分</li>
+                  <li>只能在 App 积分商城换实物或线下活动名额</li>
+                  <li>Newsletter 加入 Zendure Club</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/zenwatts" target="_blank" rel="noopener">ZenWatts 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">20</span>推荐返现、联盟推广 <span class="tag tag-new">新挖到</span></td>
+                <td><ul>
+                  <li>推荐人最高 <strong>150 €</strong> 返现，好友得 50 € 优惠</li>
+                  <li>页面不同位置写最高 100 € 或 150 €</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/empfehlungsprogramm-pps" target="_blank" rel="noopener">推荐计划页</a></div></td>
+                <td><ul>
+                  <li>好友得 <strong>10%</strong> 折扣</li>
+                  <li>推荐人得 <strong>5%</strong> 返现加赠品</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a></div></td>
+                <td><ul>
+                  <li>德国站页脚只有 Affiliate（联盟推广）</li>
+                  <li>没有看到面向消费者的推荐返现</li>
+                </ul></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">21</span>自提</td>
+                <td><ul><li>没有看到自提</li></ul></td>
+                <td><ul>
+                  <li>STREAM AC 5000 和 STREAM 5000 商品页可选「Selbstabholung」</li>
+                  <li>写「Günstiger abholen」（自提更便宜）</li>
+                </ul></td>
+                <td><ul>
+                  <li>站点地图里有 /pages/pick-up-in-store</li>
+                  <li>只适用于少数指定商品（840 W 阳台电站等），不是 3000 Mix AC+ 这类主力机型</li>
+                </ul></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">22</span>运输保险、价格保障、退货、质保、配送</td>
+                <td><ul>
+                  <li>运输保险：未看到</li>
+                  <li>价格保障：30 天最优价保证</li>
+                  <li>退货：收货后 30 天内无理由退货</li>
+                  <li>质保：首页写「最长 15 年质保」；FAQ 写电池 10 年</li>
+                  <li>配送：免费配送</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/balkonkraftwerk_rueckgaberichtlinien" target="_blank" rel="noopener">退货政策</a></div></td>
+                <td><ul>
+                  <li>运输保险：之前结算对比为可选，约 25–27 €</li>
+                  <li>价格保障：30 天最优价保证</li>
+                  <li>退货：30 天无条件退货（欧盟官网）</li>
+                  <li>质保：STREAM 5000 / AC 5000 为 10 年</li>
+                  <li>配送：免费配送，一般 3–7 个工作日</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/policies/refund-policy" target="_blank" rel="noopener">退货政策</a> · <a href="https://de.ecoflow.com/policies/shipping-policy" target="_blank" rel="noopener">配送政策</a></div></td>
+                <td><ul>
+                  <li>运输保险：免费运输保障；Mix 系列写明适用于 2026-11-10 至 2027-01-04 的购买</li>
+                  <li>价格保障：首页横幅有 30 Tage Preisgarantie</li>
+                  <li>退货：收货后 30 天内可退</li>
+                  <li>质保：3000 Mix AC+ 为 10 年质保</li>
+                  <li>配送：免费配送；3000 Mix AC+ 写 3–5 天</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/pages/refund-policy-erstattungsrichtlinien" target="_blank" rel="noopener">退货政策</a> · <a href="https://www.zendure.de/pages/versandbedingungen" target="_blank" rel="noopener">配送条款</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">23</span>以旧换新、翻新机、企业采购 <span class="tag tag-new">新挖到</span></td>
+                <td><ul>
+                  <li>Trade-in 页只针对便携电源 C2000 Gen 2，抵 70 €</li>
+                  <li>券的有效期写 2 月 24 日至 3 月 31 日，看起来是旧活动</li>
+                  <li>活动页卖翻新的 Solarbank 3 E2700 Pro，699 €</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/trade-in" target="_blank" rel="noopener">以旧换新页</a> · <a href="https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher-angebote-bms" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>Trade-in 页：旧款 DELTA / RIVER 可换购，估值最高 700 €（DELTA Pro 3），但只针对便携电源</li>
+                  <li>页脚有企业采购</li>
+                  <li>翻新机页面目前返回 404</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/pages/trade-in" target="_blank" rel="noopener">以旧换新页</a> · <a href="https://de.ecoflow.com/pages/corporate-purchase" target="_blank" rel="noopener">企业采购</a></div></td>
+                <td><ul>
+                  <li>站点地图里有批发页</li>
+                  <li>没有看到面向消费者的以旧换新</li>
+                </ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="card section-card">
+        <h2><span class="dot"></span>6. 独立站上新与信任背书<span class="count">2 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/de</span></th>
+              <th>EcoFlow<span class="sku">de.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.de</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">24</span>独立站上新<span class="sub-dim">导航「NEU / Neu」标记、新服务页、新品发布时间</span></td>
+                <td><ul>
+                  <li>导航新增「Solarbank Max」 <span class="tag tag-neu">NEU</span></li>
+                  <li>活动页写「平行运行现已可用，两台同买立减 150 €」</li>
+                  <li>PowerOS / AI 助手 Anka：独立页面 /de/anker-poweros；上线日期 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/" target="_blank" rel="noopener">首页导航</a> · <a href="https://www.ankersolix.com/de/anker-poweros" target="_blank" rel="noopener">PowerOS 页</a></div></td>
+                <td><ul>
+                  <li>STREAM 5000 / STREAM AC 5000：STREAM AC 5000 商品发布时间 2026-08-30；首页 STREAM 标「Neu」 <span class="tag tag-neu">Neu</span></li>
+                  <li>认证安装服务：安装服务商品 2026-08-28 上架，可在 STREAM AC 5000 商品页加购</li>
+                  <li>RIVER 260 Gen4 上市：德国首页主横幅「Jetzt erhältlich」</li>
+                  <li>STREAM Gateway：商品页写预计 1 月第三周发货</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a> · <a href="https://de.ecoflow.com/products/gen-3-installation-service" target="_blank" rel="noopener">安装服务页</a> · <a href="https://de.ecoflow.com/products/stream-gateway" target="_blank" rel="noopener">Gateway 页</a></div></td>
+                <td><ul>
+                  <li>导航新增 EVFlow AC 智能充电桩 <span class="tag tag-neu">NEU</span>，并新增「Dach-PV」 <span class="tag tag-neu">NEU</span></li>
+                  <li>帮助中心最新文章多为 EVFlow 教程；博客 12 月 10 日发布 EVFlow 产品指南</li>
+                  <li>3000 Mix AC+ / 4000 Mix 系列：商品发布时间 2026-05-21；首页和活动页推荐 PowerHub 搭配 Mix 系列</li>
+                  <li>ZenWave 电力零售、ZenWave-Pack 标签：导航「Zendure Ökosystem」下有 ZenWave 入口；上线日期 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.de/" target="_blank" rel="noopener">首页导航</a> · <a href="https://support.zendure.com/portal/de/home" target="_blank" rel="noopener">帮助中心</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">25</span>信任背书 <span class="tag tag-new">新挖到</span><span class="sub-dim">信任中心、认证、媒体评测、授权渠道声明</span></td>
+                <td><ul>
+                  <li>首页有「全球第一」标识</li>
+                  <li>ClimatePartner 认证</li>
+                  <li>CHIP 等媒体评测</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/de/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul>
+                  <li>首页有媒体报道摘录和用户评分</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://de.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul>
+                  <li>有 Trust Center，列出 TRUSTe、PSTI、ISO 9001/14001/45001 认证和媒体评测</li>
+                  <li>另有 2026-02-25 发布的授权渠道与售后声明</li>
+                </ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin:10px 0 0">上新日期来自页面标注或商品发布时间，只能说明「上架时间」，不能完全代表「最近改版」。</p>
+      </section>
+
+      <div class="trim">
+        <div class="t">三家趋同、可考虑精简的点</div>
+        <ul>
+          <li>退货期限：三家都是 30 天。</li>
+          <li>价格保障：三家都写 30 天。</li>
+          <li>免费配送：三家都有。</li>
+          <li>帮助中心：三家都有知识库和热线，差别主要在结构，单独成块意义不大。</li>
+          <li>以旧换新：只有便携电源，和阳台储能关系不大。</li>
+          <li>自提：只有 EcoFlow 对主力机型提供，Zendure 的自提页只针对少量旧商品。</li>
+        </ul>
+      </div>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>未核实 / 限制</h2>
+        <ul class="key-points">
+          <li>安克活动条款里的日期：活动页有「AGB」入口，本次没有展开条款内容。</li>
+          <li>EcoFlow 活动页顶部日期与底部旧条款冲突：顶部写 21.–31. Dezember 2026，底部条款写 12 月 1 日 09:00 至 12 月 13 日 09:00（中欧时间），签到活动写 12 月 14–19 日，应为旧条款没换。</li>
+          <li>安克、EcoFlow 博客的真实更新时间：安克博客 sitemap 的 lastmod 全是当天；EcoFlow 博客本次没有逐篇核对。</li>
+          <li>Zendure PowerHub 页面数字是总数还是剩余数量：德国页显示 328 台、荷兰页显示 293 台，条款正文写总数 500 台。</li>
+          <li>ZenWave 限时套餐的期限（最多再省 390 €）。</li>
+          <li>三家在线客服的实际响应方式：本次没有实际发起对话。</li>
+          <li>ZenWave、安克 PowerOS / Anka 的上线日期。</li>
+          <li>安克推荐返现的金额：页面不同位置写最高 100 € 或 150 €。</li>
+          <li>赠品力度：EcoFlow STREAM AC 5000 德国的 Smart Meter Dual CT 赠品（129 €）——商品页「Lieferumfang」和权益样本记有，但此前德国结算页订单摘要未看到电表赠品。含赠品时赠品占现价 9.2%、折算价 1.270 €；不计赠品为 0%、1.399 €。</li>
+          <li>赠品力度：安克 E5000 Pro 德国正常加购结算页本次未打开，99 € 电表赠品以商品页标注为准。</li>
+          <li>赠品力度：Zendure 3000 Mix AC+ 德国商品页本身未写赠品，D0 赠品来自结算页单列的赠品信息和变体 SKU。</li>
+          <li>摸底以德国站为主，荷兰站只写差异明显的地方；本次只浏览，没有加购、下单或填写信息。</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="market-view" id="view-nl" hidden>
+      <h2 class="view-title">荷兰站 · 三家品牌独立站对比</h2>
+      <p class="scope-note">摸底时间：2026-12-22 17:45–18:10（北京时间）。对比范围：安克 Anker SOLIX（ankersolix.com/nl）、EcoFlow（nl.ecoflow.com）、Zendure（zendure.nl）三家独立站，不含 Marstek。口径：只浏览，没有加购、下单或填写信息。摸底以德国站为主，荷兰站只记录差异明显的地方，因此下表只列荷兰站已实测的差异，没有逐项复制德国站的全部对比点。</p>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>荷兰站核心结论</h2>
+        <ul class="key-points">
+          <li><strong>活动与赠品力度</strong>
+            <div class="gp">
+              <div class="gp-claim">活动页宣称：EcoFlow 最高 <strong>55%</strong> · Zendure 最高 <strong>43%</strong> · 安克 <strong>最高省 748 €</strong></div>
+              <div class="gp-grid">
+                <div class="gp-item"><div class="m">安克 Solarbank 4 E5000 Pro</div><div class="r">现价 <b>1.799 €</b></div><div class="r">赠 P1 电表 <b>49,90 €</b></div><div class="r">赠品占现价 <span class="pct">2.8%</span></div><div class="r">扣除赠品折算价 <b>1.749,10 €</b></div></div>
+                <div class="gp-item"><div class="m">EcoFlow STREAM AC 5000</div><div class="r">现价 <b>1.599 €</b></div><div class="r">赠 P1 电表 <b>29,90 €</b>（单卖价）<br />套装标 99 € <span class="tag tag-warn">口径待核</span></div><div class="r">赠品占现价 <span class="pct">1.9%</span></div><div class="r">扣除赠品折算价 <b>1.569,10 €</b></div></div>
+                <div class="gp-item"><div class="m">Zendure SolarFlow 3000 Mix AC+</div><div class="r">现价 <b>1.999 €</b></div><div class="r">赠 P1 电表，价值未标明</div><div class="r">赠品占现价 <span class="tag tag-warn">未核实</span></div><div class="r">扣除赠品折算价 <span class="tag tag-warn">未核实</span></div></div>
+              </div>
+            </div>
+          </li>
+          <li><strong>电力零售差异</strong>：Zendure 荷兰站没有 ZenWave 页面，改为与荷兰动态电价供应商 Sunergy 签署合作备忘录；Sunergy 页面写有「覆盖全荷兰 150 多家安装商的网络」。EcoFlow 荷兰首页有「Dynamisch contract」动态合同指南文章。</li>
+          <li><strong>活动玩法差异</strong>：安克荷兰有「Voordeelkalender」（优惠日历），德国站没有看到类似玩法；安克荷兰 Kerst Sale / Kerst Flash Sale 为 6 t/m 27 december，最高省 748 €，主推 Solarbank Max AC 套装。</li>
+          <li><strong>圣诞活动</strong>：EcoFlow 荷兰 STREAM 活动 21–31 december 2026，最高 55% 折扣，STREAM AC 5000 上市优惠为减 700 € + 送 P1 电表，积分周 14–31 december 2026；Zendure 荷兰 Christmas Sale 最高 43%，横幅写 Geldig t/m 31 december。</li>
+          <li><strong>本地化政策</strong>：安克荷兰顶部常驻「De salderingsregeling stopt binnenkort」（净计量即将结束），并有净计量结束专题页和 P1 电表兼容说明页；EcoFlow 荷兰有增值税减免申请页；Zendure 荷兰顶部标语为「salderingsregeling 结束前最后一次圣诞促销」，博客 12 月 21 日更新了「家庭电池登记」。</li>
+          <li><strong>赠品差异</strong>：Zendure 荷兰赠品以 P1 电表为主（2400 AC+ 送 P1 电表，2400 Pro 套装送地面支架）；EcoFlow 荷兰 STREAM AC 5000 上市优惠也含送 P1 电表。</li>
+          <li><strong>试用、分期与社区</strong>：EcoFlow 荷兰主推 STREAM AC 5000 并打「60 dagen op proef」（60 天试用），分期显示为 Alma 4 期 0%；Zendure 荷兰站另有 Zendure Forum（community.zendure.com）荷兰语论坛入口。</li>
+        </ul>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>当前荷兰圣诞活动与时间轴（截至 2026-12-22）</h2>
+        <div class="timeline">
+          <div class="tl">
+            <div class="brand"><span>安克 Anker SOLIX</span><span class="tag tag-info">荷兰</span></div>
+            <div class="dates">6 t/m 27 december</div>
+            <div class="name">Kerst Sale / Kerst Flash Sale</div>
+            <ul>
+              <li>最高省 <strong>748 €</strong></li>
+              <li>主推 Solarbank Max AC 套装</li>
+            </ul>
+            <div class="extra">
+              <div class="h">玩法</div>
+              <ul><li>活动页有「Voordeelkalender」（优惠日历）</li></ul>
+            </div>
+            <div class="gp-foot">同档型号 Solarbank 4 E5000 Pro：现价 <b>1.799 €</b> · 赠品 <b>49,90 €</b> · 赠品占比 <b>2.8%</b> · 折算价 <b>1.749,10 €</b></div>
+            <div class="srcs">来源：<a href="https://www.ankersolix.com/nl/balkoncentrale-met-opslagaanbiedingen-bms" target="_blank" rel="noopener">荷兰活动页</a></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>EcoFlow</span><span class="tag tag-info">荷兰</span></div>
+            <div class="dates">21–31 december 2026</div>
+            <div class="name">Kerstuitverkoop van de STREAM-reeks</div>
+            <ul>
+              <li>最高 <strong>55%</strong> 折扣</li>
+              <li>STREAM AC 5000 上市优惠：减 700 € + 送 P1 电表</li>
+            </ul>
+            <div class="extra">
+              <div class="h">同期玩法</div>
+              <ul><li>积分周：<strong>14–31 december 2026</strong></li></ul>
+            </div>
+                      <div class="gp-foot">同档型号 STREAM AC 5000：现价 <b>1.599 €</b> · 赠品 <b>29,90 €</b> · 赠品占比 <b>1.9%</b> · 折算价 <b>1.569,10 €</b></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>Zendure</span><span class="tag tag-info">荷兰</span></div>
+            <div class="dates">Geldig t/m 31 december</div>
+            <div class="name">Christmas Sale</div>
+            <ul>
+              <li>最高 <strong>43%</strong> 折扣</li>
+              <li>2400 AC+ 送 P1 电表；2400 Pro 套装送地面支架</li>
+              <li>顶部标语「salderingsregeling 结束前最后一次圣诞促销」</li>
+            </ul>
+            <div class="extra">
+              <div class="h">同期活动（德国 / 荷兰）</div>
+              <ul>
+                <li>PowerHub 赠送 + VIP 安装商 EV Charger 奖励：<strong>2026-11-02 至 2027-01-04</strong></li>
+                <li>荷兰页显示 293 台 PowerHub，条款正文写总数 500 台 <span class="tag tag-warn">未核实</span></li>
+              </ul>
+            </div>
+            <div class="gp-foot">同档型号 SolarFlow 3000 Mix AC+：现价 <b>1.999 €</b> · 赠品 P1 电表，价值 <span class="tag tag-warn">未核实</span></div>
+            <div class="srcs">来源：<a href="https://www.zendure.nl/pages/zendure-x-sunergy" target="_blank" rel="noopener">Sunergy 页</a></div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>荷兰站差异明细<span class="count">7 个对比点</span></h2>
+        <p class="note">只列荷兰站本次实测到的差异；某家荷兰站没有记录到的项目，格子里标「本次未单独记录」，不用德国站内容代替。</p>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/nl</span></th>
+              <th>EcoFlow<span class="sku">nl.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.nl</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim">圣诞活动<span class="sub-dim">名称、折扣、起止时间</span></td>
+                <td><ul>
+                  <li>Kerst Sale / Kerst Flash Sale</li>
+                  <li>最高省 <strong>748 €</strong>，主推 Solarbank Max AC 套装</li>
+                  <li><strong>6 t/m 27 december</strong></li>
+                </ul></td>
+                <td><ul>
+                  <li>Kerstuitverkoop van de STREAM-reeks</li>
+                  <li>最高 <strong>55%</strong> 折扣</li>
+                  <li>STREAM AC 5000 上市优惠：减 700 € + 送 P1 电表</li>
+                  <li>STREAM 活动 <strong>21–31 december 2026</strong>；积分周 <strong>14–31 december 2026</strong></li>
+                </ul></td>
+                <td><ul>
+                  <li>Christmas Sale，最高 <strong>43%</strong> 折扣</li>
+                  <li>横幅写 <strong>Geldig t/m 31 december</strong></li>
+                  <li>顶部标语「salderingsregeling 结束前最后一次圣诞促销」</li>
+                </ul></td>
+              </tr>
+              <tr>
+                <td class="dim">赠品机制</td>
+                <td><ul><li class="muted">本次未单独记录</li></ul></td>
+                <td><ul><li>STREAM AC 5000 上市优惠含送 P1 电表</li></ul></td>
+                <td><ul>
+                  <li>赠品以 P1 电表为主</li>
+                  <li>2400 AC+ 送 P1 电表；2400 Pro 套装送地面支架</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.nl/pages/zendure-x-sunergy" target="_blank" rel="noopener">Sunergy 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim">玩法型活动</td>
+                <td><ul><li>荷兰活动页有「Voordeelkalender」（优惠日历）；德国站没有看到类似玩法</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/nl/balkoncentrale-met-opslagaanbiedingen-bms" target="_blank" rel="noopener">荷兰活动页</a></div></td>
+                <td><ul><li>积分周 14–31 december 2026</li></ul></td>
+                <td><ul><li>PowerHub 赠送（德国 / 荷兰同场）：买 2 台 4000 Mix 系列，可在 App 申请一台单相 PowerHub；买 3 台可申请三相</li></ul></td>
+              </tr>
+              <tr>
+                <td class="dim">电力零售与动态电价</td>
+                <td><ul><li class="muted">本次未单独记录</li></ul></td>
+                <td><ul><li>首页有「Dynamisch contract」动态合同指南文章</li></ul>
+                <div class="srcs">来源：<a href="https://nl.ecoflow.com/" target="_blank" rel="noopener">荷兰首页</a></div></td>
+                <td><ul>
+                  <li>荷兰站没有 ZenWave 页面</li>
+                  <li>改为与荷兰动态电价供应商 <strong>Sunergy</strong> 签署合作备忘录；德国站则是自营 ZenWave</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.zendure.nl/pages/zendure-x-sunergy" target="_blank" rel="noopener">Sunergy 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim">安装商体系</td>
+                <td><ul><li class="muted">本次未单独记录</li></ul></td>
+                <td><ul><li class="muted">本次未单独记录</li></ul></td>
+                <td><ul><li>合作方 Sunergy 页面写有「覆盖全荷兰 150 多家安装商的网络」</li></ul>
+                <div class="srcs">来源：<a href="https://www.zendure.nl/pages/zendure-x-sunergy" target="_blank" rel="noopener">Sunergy 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim">本地化政策与答疑<span class="sub-dim">净计量结束、P1 电表、增值税减免、博客</span></td>
+                <td><ul>
+                  <li>顶部常驻「De salderingsregeling stopt binnenkort」（净计量即将结束）</li>
+                  <li>有净计量结束专题页：写 2027 年后回网电只值 €0,0025/kWh</li>
+                  <li>有 P1 电表兼容说明页（按 DSMR 版本区分）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/nl/salderingsregeling" target="_blank" rel="noopener">净计量专题</a> · <a href="https://www.ankersolix.com/nl/P1MeterDetail" target="_blank" rel="noopener">P1 电表说明</a></div></td>
+                <td><ul>
+                  <li>有荷兰增值税减免申请页</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://nl.ecoflow.com/pages/dutch-vat-exemption" target="_blank" rel="noopener">增值税减免页</a></div></td>
+                <td><ul>
+                  <li>荷兰博客 12 月 21 日更新了「家庭电池登记」</li>
+                </ul></td>
+              </tr>
+              <tr>
+                <td class="dim">试用、分期、社区与上新</td>
+                <td><ul>
+                  <li>荷兰首页有 PowerOS 横幅</li>
+                </ul></td>
+                <td><ul>
+                  <li>主推 STREAM AC 5000，并打「60 dagen op proef」（60 天试用）</li>
+                  <li>分期显示为 Alma 4 期 0%</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://nl.ecoflow.com/" target="_blank" rel="noopener">荷兰首页</a> · <a href="https://nl.ecoflow.com/pages/60-dagen-proefbeding" target="_blank" rel="noopener">60 天试用页</a></div></td>
+                <td><ul>
+                  <li>有荷兰语论坛入口：Zendure Forum（community.zendure.com）</li>
+                </ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>未核实 / 限制</h2>
+        <ul class="key-points">
+          <li>荷兰站只记录差异明显的地方，安装、帮助中心、退货、质保等对比点没有在荷兰站逐项核对，上表中标「本次未单独记录」。</li>
+          <li>Zendure PowerHub 页面数字是总数还是剩余数量：荷兰页显示 293 台，德国页显示 328 台，条款正文写总数 500 台。</li>
+          <li>安克活动条款里的日期。</li>
+          <li>安克、EcoFlow 博客的真实更新时间。</li>
+          <li>三家在线客服的实际响应方式：本次没有实际发起对话。</li>
+          <li>赠品力度：Zendure 3000 Mix AC+ 荷兰赠 P1 电表，但赠品价值未标明，赠品占现价比例和折算价未核实。</li>
+          <li>赠品力度：EcoFlow 荷兰 P1 电表单卖 €29,90，活动页套装却写赠品价值 €99，口径不一致。</li>
+          <li>赠品力度：Zendure 荷兰活动只写 Geldig t/m 31 december，开始日期未写，活动时长未核实。</li>
+          <li>本次只浏览，没有加购、下单或填写信息。</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="market-view" id="view-uk" hidden>
+      <h2 class="view-title">英国站 · 三家品牌独立站对比</h2>
+      <p class="scope-note">摸底时间：2026-12-22 18:25–18:45（北京时间）。对比范围：安克 Anker SOLIX（ankersolix.com/uk）、EcoFlow（uk.ecoflow.com）、Zendure（zendure.co.uk）三家独立站，不含 Marstek。口径：只浏览首页、导航、页脚、活动页和商品页，没有加购、下单或填写信息；页面上没写的内容标「未核实」。</p>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>英国站核心结论</h2>
+        <ul class="key-points">
+          <li><strong>活动与赠品力度</strong>
+            <div class="gp">
+              <div class="gp-claim">活动页宣称：安克 <strong>满 £1,999 减 £100、满 £3,999 减 £300</strong>（21–27 Dec） · EcoFlow <strong>最高 50%</strong>（21–31 December 2026） · Zendure <strong>最高 31%</strong>（Ends Dec 31）</div>
+              <div class="note" style="margin:0 0 8px">英国三家没有严格同档型号，下列各家英国主推储能主机现价。</div>
+              <div class="gp-grid">
+                <div class="gp-item"><div class="m">安克 Solarbank 4 E5000 Pro（5 kWh）</div><div class="r">现价 <b>£1,699</b></div><div class="r">赠 Smart Meter Gen 2 + 120A CT Cable <b>£119</b>（赠品标价）</div><div class="r">赠品占现价 <span class="pct">7.0%</span></div><div class="r">扣除赠品折算价 <b>£1,580</b></div></div>
+                <div class="gp-item"><div class="m">EcoFlow STREAM AC 5000（5 kWh）</div><div class="r">现价 <b>£1,599</b></div><div class="r">STREAM 5000 现价 <b>£1,699</b></div><div class="r">赠品：AC 5000 单机页未见赠品</div><div class="r">「Free Gifts Worth £218」仅会员专享，只写在 STREAM 5000 套装上 <span class="tag tag-warn">不适用 AC 5000</span></div><div class="r">赠品占现价 <span class="tag tag-warn">未核实</span></div><div class="r">扣除赠品折算价 <span class="tag tag-warn">未核实</span></div></div>
+                <div class="gp-item"><div class="m">Zendure 英国主推（英国无 3000 Mix AC+）</div><div class="r">2400 AC+（2.4 kWh）<b>£899</b> · 2400 Pro <b>£1,099</b></div><div class="r">3680 Mix AC+（8 kWh）<b>£2,399</b> · 3680 Mix Pro（8 kWh）<b>£2,599</b></div><div class="r">首页横幅「Gift £84.99」（赠品标价），赠品和适用商品未说明</div><div class="r">赠品占现价 <span class="tag tag-warn">未核实</span></div><div class="r">扣除赠品折算价 <span class="tag tag-warn">未核实</span></div></div>
+              </div>
+            </div>
+          </li>
+          <li><strong>官方安装服务</strong>：安克「Standard Hardwired Installation Service」<strong>£899</strong>，含 DNO 的 G98 通知，仅英格兰；EcoFlow「Certified Installation Service (incl. DNO Application)」<strong>£889</strong>，含 G98 登记和 2 年安装质保；Zendure 没有面向消费者的付费安装。</li>
+          <li><strong>800 W 即插即用光伏套装</strong>：EcoFlow STREAM Plug-in Solar Kit <strong>£599</strong>；Zendure Plug-In Solar Kit <strong>£799</strong>；安克英国没有卖。</li>
+          <li><strong>硬接线</strong>：带电池的储能不在即插即用范围内，安克、EcoFlow、Zendure 的储能主机都须由电工硬接线安装。</li>
+          <li><strong>动态电价与售电</strong>：安克「Compatible with Octopus and 870+ Tariffs」；EcoFlow 动态电价页主打 Octopus Flux、Agile；Zendure 写接入「840+ suppliers in 32 European markets」，未点名 Octopus。三家英国站都不卖电。</li>
+          <li><strong>分期</strong>：以 Splitit 12 期 0% 为主。安克 Solarbank 4 E5000 Pro「£141.58/mo. for 12 mo. 0% APR」；EcoFlow STREAM AC 5000「12 payments of £133.25 at 0% interest with Splitit」；Zendure 分期期数未核实。</li>
+          <li><strong>本地化</strong>：Zendure 英国站销售总条款仍写欧元，适用范围写法国、德国、荷兰、比利时；首页用户评价是德语和法语。EcoFlow 英国 STREAM 活动条款的签到券金额用欧元。</li>
+        </ul>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>当前英国圣诞活动与时间轴（截至 2026-12-22）</h2>
+        <div class="timeline">
+          <div class="tl">
+            <div class="brand"><span>安克 Anker SOLIX</span><span class="tag tag-info">英国</span></div>
+            <div class="dates">21 – 27 Dec.</div>
+            <div class="name">Festive Savings / 「Festive Savings at Full Power」</div>
+            <ul>
+              <li>满 <strong>£1,999 减 £100</strong>，满 <strong>£3,999 减 £300</strong></li>
+              <li>配件码 ACCESSORIES30 减 30%；推荐好友最高赚 £150</li>
+              <li>横幅标 30-Day Price Match、0% Interest ×12</li>
+              <li>页面没有倒计时</li>
+              <li>12 月 21 日后下单可能 1 月 5 日起发货</li>
+            </ul>
+            <div class="extra">
+              <div class="h">活动条款</div>
+              <ul><li>活动页有「Terms and Conditions」入口，条款内容未展开 <span class="tag tag-warn">未核实</span></li></ul>
+            </div>
+            <div class="gp-foot"><span class="m">Solarbank 4 E5000 Pro</span>：现价 <b>£1,699</b> · 赠品 <b>£119</b>（赠品标价） · 赠品占比 <b>7.0%</b> · 折算价 <b>£1,580</b></div>
+            <div class="srcs">来源：<a href="https://www.ankersolix.com/uk" target="_blank" rel="noopener">安克首页</a> · <a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a> · <a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>EcoFlow</span><span class="tag tag-info">英国</span></div>
+            <div class="dates">21–31 December 2026</div>
+            <div class="name">STREAM Series Christmas Sale</div>
+            <ul>
+              <li>最高 <strong>50%</strong> Off</li>
+              <li>会员专享圣诞套装与赠品：STREAM 5000 套装赠 Smart Meter Dual CT + 阳台挂钩，Free Gifts Worth £218</li>
+              <li>页面没有倒计时</li>
+            </ul>
+            <div class="conflict"><strong>条款日期不一致：</strong>条款写 2026 年 12 月 1 日 09:00 GMT 至 12 月 31 日 09:00 GMT，页面顶部写 21–31 December 2026。</div>
+            <div class="extra">
+              <div class="h">同期玩法</div>
+              <ul>
+                <li>Christmas Sale × EcoCredits Week：<strong>14–31 December 2026</strong>，积分最高 2.5 倍</li>
+                <li>签到领券：条款写 12 月 14–19 日，券金额写成欧元</li>
+                <li>「Share Your Christmas Moment to Win a STREAM Max」</li>
+              </ul>
+            </div>
+            <div class="gp-foot"><span class="m">STREAM AC 5000</span>：现价 <b>£1,599</b> · 单机页未见赠品 · £218 赠品仅 STREAM 5000 套装、会员专享 · 赠品占比 <span class="tag tag-warn">未核实</span></div>
+            <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a> · <a href="https://uk.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a> · <a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div>
+          </div>
+          <div class="tl">
+            <div class="brand"><span>Zendure</span><span class="tag tag-info">英国</span></div>
+            <div class="dates">Ends Dec 31</div>
+            <div class="name">Christmas Deals / 「Cosy Christmas Deals」</div>
+            <ul>
+              <li>最高 <strong>31%</strong> Off &amp; New Arrivals</li>
+              <li>首页横幅图有「Gift £84.99」（赠品标价）和「30-Day Price Guarantee」</li>
+              <li>顶部倒计时约 9 天 12 小时，与 12 月 31 日结束吻合</li>
+            </ul>
+            <div class="extra">
+              <div class="h">活动条款</div>
+              <ul><li>活动页没有单独的活动条款</li></ul>
+            </div>
+            <div class="gp-foot"><span class="m">英国主推 2400 AC+</span>：现价 <b>£899</b> · 3680 Mix AC+ 现价 <b>£2,399</b> · 赠品 Gift £84.99，适用商品未说明 · 赠品占比 <span class="tag tag-warn">未核实</span></div>
+            <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">Zendure 首页</a> · <a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="legend">
+        <span><span class="tag tag-neu">NEW</span> 站点导航上的上新标记</span>
+        <span><span class="tag tag-warn">未核实</span> 页面没写或本次没能确认</span>
+        <span>每行底部为该对比点的来源链接</span>
+      </div>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>1. 促销活动<span class="count">4 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">1</span>当前圣诞活动<span class="sub-dim">名称、力度、起止时间、倒计时</span></td>
+                <td><ul>
+                  <li>Festive Savings，<strong>21 – 27 Dec.</strong></li>
+                  <li>满 £1,999 减 £100，满 £3,999 减 £300</li>
+                  <li>Solarbank 4 E5000 Pro 现价 £1,699（页面原价 £1,799）</li>
+                  <li>页面没有倒计时</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a> · <a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>STREAM Series Christmas Sale，最高 <strong>50%</strong> Off</li>
+                  <li><strong>21–31 December 2026</strong></li>
+                  <li>STREAM AC 5000 现价 £1,599；STREAM 5000 现价 £1,699（页面原价 £1,799）</li>
+                  <li>页面没有倒计时</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>Christmas Deals / 「Cosy Christmas Deals」，最高 <strong>31%</strong> Off</li>
+                  <li>横幅写 <strong>Ends Dec 31</strong>，未写开始日期</li>
+                  <li>2400 AC+ £899（页面原价 £1,299）；2400 Pro £1,099（页面原价 £1,399）</li>
+                  <li>3680 Mix AC+ £2,399（页面原价 £2,899）；3680 Mix Pro £2,599（页面原价 £2,999）</li>
+                  <li>倒计时约 9 天 12 小时</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">2</span>赠品机制<span class="sub-dim">送什么、标价多少、有没有条件</span></td>
+                <td><ul>
+                  <li>Solarbank 4 E5000 Pro 商品页：赠「Smart Meter Gen 2 + 120A CT Cable」，标 Free，<strong>赠品标价 £119</strong>（页面写 RRP £119.00）</li>
+                  <li>配件码 ACCESSORIES30 减 30%</li>
+                  <li>赠品占现价 <strong>7.0%</strong>，扣除赠品折算价 <strong>£1,580</strong></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>STREAM 活动页：「Unwrap Exclusive Christmas Bundles &amp; Gifts (Members Only)」</li>
+                  <li>STREAM 5000 套装（如 STREAM 5000 + 4 × 500 W，£2,199）：赠 Smart Meter Dual CT + Bracket - Lattice Balcony，「Free Gifts Worth £218」</li>
+                  <li>STREAM AC 5000 单机商品页未见赠品；Smart Meter Dual CT 单卖 £159</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a> · <a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>首页横幅图：Gift 图标 + 划掉的 £84.99</li>
+                  <li>活动页配件区 Smart Meter 1CT-S 售价 £84.99；Plug-In Solar Kit 旁有「+£84.99」加购项</li>
+                  <li>赠品是什么、适用哪些商品 <span class="tag tag-warn">未核实</span></li>
+                  <li>商品页和活动页没有列出赠品</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a> · <a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">3</span>活动条款页<span class="sub-dim">条款日期、叠加规则、本地化</span></td>
+                <td><ul>
+                  <li>活动页有「Terms and Conditions」入口</li>
+                  <li>条款内容和日期 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul>
+                  <li>STREAM 活动页底部有「STREAM Series Christmas Sale T&amp;C」</li>
+                  <li>条款写 2026 年 12 月 1 日 09:00 GMT 至 12 月 31 日 09:00 GMT，与顶部 21–31 December 2026 不完全一致</li>
+                  <li>STREAM 系列阶梯满减：满 £2,599 减 £100，满 £2,999 减 £250；每单只能用一个优惠</li>
+                  <li>积分兑换折扣（12 月 1–13 日）：STREAM Ultra X / Ultra 最高 5%，AC Pro 和扩展电池最高 8%</li>
+                  <li>签到券金额写成欧元，时间写 CET；条款写按德国法律管辖</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>活动页没有单独的活动条款</li>
+                  <li>销售总条款页：卖方 Zendure DE GmbH，适用法国、德国、荷兰、比利时消费者，价格以欧元计，未提到英国</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a> · <a href="https://zendure.co.uk/pages/general-terms-and-conditions-of-sale-1" target="_blank" rel="noopener">销售总条款</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">4</span>玩法型活动<span class="sub-dim">转盘、签到领券、积分加倍、晒单</span></td>
+                <td><ul>
+                  <li>活动页和商品页有「SPIN NOW」转盘，「Win something with every spin, from roof brackets to discount codes」，需填邮箱</li>
+                  <li>奖品概率和条款 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a> · <a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>积分周最高 2.5 倍 EcoCredits</li>
+                  <li>签到领券：条款写 12 月 14–19 日，共 5 天</li>
+                  <li>「Share Your Christmas Moment to Win a STREAM Max」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/christmas-sale" target="_blank" rel="noopener">圣诞页</a> · <a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul>
+                  <li>没有看到转盘、签到或抽奖</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>2. 安装与电工<span class="count">3 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">5</span>官方付费安装服务<span class="sub-dim">价格、服务范围、是否含 DNO 申报</span></td>
+                <td><ul>
+                  <li>「Standard Hardwired Installation Service」<strong>£899</strong>（页面原价 £949，自动减 £50），合作伙伴 SolarCan</li>
+                  <li>含：专用硬接线回路（最多 10 m）、装 Smart Meter、调试、<strong>代为向 DNO 做 G98 通知</strong>（适用时含 G99 申请，G99 额外费用不含）</li>
+                  <li>不含 MCS 认证</li>
+                  <li>只覆盖<strong>英格兰</strong>，其他地区可联系 SolarCan UK 单独报价</li>
+                  <li>同一商品页另一处写「Professional installation services will be available in the future」 <span class="tag tag-warn">说法矛盾</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ankersolix.com/uk/products/installation-ae103" target="_blank" rel="noopener">安装服务页</a></div></td>
+                <td><ul>
+                  <li>「Certified Installation Service (incl. DNO Application)」<strong>£889</strong>（页面原价 £999）</li>
+                  <li>含：专用固定回路、装 Smart Meter、调试、<strong>G98 登记（适用时含 G99 申请）</strong>、<strong>2 年安装质保</strong>、最多 10 m 电缆、1 个 RCBO、1 个交流隔离开关</li>
+                  <li>不含 MCS 认证</li>
+                  <li>「Enjoy the 0% VAT On STREAM + Installation Bundles」</li>
+                  <li>覆盖英格兰大部分地区，结算时输入邮编确认</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ecoflow.com/uk/use-cases/ecoflow-installation-terms-conditions" target="_blank" rel="noopener">安装条款</a></div></td>
+                <td><ul>
+                  <li>没有找到面向消费者的付费安装服务</li>
+                  <li>2400 AC+ / 2400 Pro 商品页：「Hardwired installation must be carried out by a Part P-qualified electrician.」</li>
+                  <li>3680 Mix 系列标「Hardwired Connection」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">2400 AC+</a> · <a href="https://zendure.co.uk/products/zendure-solarflow-2400-pro" target="_blank" rel="noopener">2400 Pro</a> · <a href="https://zendure.co.uk/products/solarflow-3680-mix-ac" target="_blank" rel="noopener">3680 Mix AC+</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">6</span>安装合作伙伴 / 安装商体系<span class="sub-dim">安装商名单、合作伙伴入口</span></td>
+                <td><ul>
+                  <li>商品页「Discover Our Installer Network」，合作伙伴 Solarcan.uk</li>
+                  <li>「Find an Installer in the UK」按地区列出 Solarbank 4 Pro 安装商</li>
+                  <li>「Certified Installers in the UK」名单覆盖英格兰、威尔士、苏格兰、北爱尔兰，约 30 家</li>
+                  <li>安装商招募页 installer-hes 围绕户储 X1</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/solar-battery/installers-list" target="_blank" rel="noopener">安装商列表</a> · <a href="https://www.ankersolix.com/uk/install-list" target="_blank" rel="noopener">认证安装商</a> · <a href="https://www.ankersolix.com/uk/installer-hes" target="_blank" rel="noopener">安装商招募</a></div></td>
+                <td><ul>
+                  <li>家储站 energy.ecoflow.com/uk 导航有「Installers」</li>
+                  <li>合作伙伴页写产品培训、营销支持、上门服务补贴、EcoCredits 安装积分</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/uk" target="_blank" rel="noopener">家储站</a> · <a href="https://energy.ecoflow.com/uk/become-our-partner" target="_blank" rel="noopener">合作伙伴页</a></div></td>
+                <td><ul>
+                  <li>没有找到安装商名单或安装商入口</li>
+                  <li>德国站的 ZenPro 安装商 App 在英国站没有出现</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">7</span>并网与合规说明<span class="sub-dim">G98 / G99 / Part P / 800 W 即插即用</span></td>
+                <td><ul>
+                  <li>商品页：「Under current UK regulations, this system must be hardwired and installed by a qualified electrician.」</li>
+                  <li>已登记 ENA Type Register，适用 G98，电工须在安装后 28 天内向 DNO 提交 G98 文件</li>
+                  <li>2,500 W 输出需硬接线并完成并网通知后，在 App 里调高</li>
+                  <li>没有卖即插即用光伏套装</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>STREAM AC 5000 商品页写须硬接线、由合格电工安装；随附电源线是裸线端、没有插头</li>
+                  <li>STREAM Plug-in Solar Kit <strong>£599</strong>（页面原价 £649）：按现行 G98 每户只能用一台即插即用设备，安装后需通知 DNO</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://uk.ecoflow.com/products/stream-plug-in-solar-kit" target="_blank" rel="noopener">即插即用套装</a></div></td>
+                <td><ul>
+                  <li>2400 AC+ FAQ：「Fully certified under ENA G98 … requires installation by a Part P-registered electrician」</li>
+                  <li>2400 AC+、2400 Pro、3680 Mix 系列标「UK ENA G98 Certified」</li>
+                  <li>Plug-In Solar Kit <strong>£799</strong>（页面原价 £849），标「UK ENA Plug-in Solar IPS」「Solar Through a Three-Pin Plug」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">2400 AC+</a> · <a href="https://zendure.co.uk/products/zendure-plug-in-solar-kit" target="_blank" rel="noopener">即插即用套装</a> · <a href="https://zendure.co.uk/blogs/news/g98-vs-g99" target="_blank" rel="noopener">G98 vs G99</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>3. 能源服务<span class="count">4 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">8</span>电力零售<span class="sub-dim">品牌自己卖不卖电</span></td>
+                <td><ul><li>没有看到品牌自营售电</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>没有看到品牌自营售电</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>没有看到品牌自营售电</li><li>德国站的 ZenWave 在英国站没有出现</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">9</span>动态电价适配<span class="sub-dim">Octopus 等</span></td>
+                <td><ul>
+                  <li>Solarbank 4：「Compatible with Octopus and 870+ Tariffs」；FAQ 也列 British Gas、E.ON Next、OVO、EDF、ScottishPower 等</li>
+                  <li>模式：Smart Mode、Custom、Dynamic Tariff Mode、TOU Mode、Rapid Charging、Storm Guard</li>
+                  <li>X1 动态电价页：用 Octopus Energy 实时电价，最高省 15%</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a> · <a href="https://www.ankersolix.com/uk/x1-dynamic-tariffs" target="_blank" rel="noopener">X1 动态电价页</a></div></td>
+                <td><ul>
+                  <li>STREAM AC 5000：Intelligent 模式结合天气预报、用电习惯、动态电价或分时电价；AI TOU 使用 Octopus 等电价数据</li>
+                  <li>家储站动态电价页：「Saving Bill with Octopus Energy Tariff」，写接入 Octopus Flux 和 Agile，称接入 1000+ 能源供应商</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://energy.ecoflow.com/uk/dynamictariff" target="_blank" rel="noopener">动态电价页</a></div></td>
+                <td><ul>
+                  <li>2400 AC+ 有 Dynamic Tariff 模式；ZENKI 2.0 预测用电、光伏和电价</li>
+                  <li>HEMS 页：接入「840+ suppliers in 32 European markets」，没有点名 Octopus</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">2400 AC+</a> · <a href="https://zendure.co.uk/pages/hems" target="_blank" rel="noopener">HEMS 页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">10</span>HEMS 与智能家居接入</td>
+                <td><ul>
+                  <li>「Anker PowerOS」，称「Agentic Home Energy Management System」，配 AI 助手 Anka</li>
+                  <li>兼容电表：Anker SOLIX Smart Meter、Smart Meter Gen 2、Shelly 3EM、Shelly Pro 3EM</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/anker-poweros" target="_blank" rel="noopener">PowerOS 页</a></div></td>
+                <td><ul>
+                  <li>家储站有「Intelligent HEMS」页</li>
+                  <li>STREAM 系列页写与 Shelly、Tibber 等配合，使用 Smart Meter 和 Smart Plug</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/uk/hems/ecoflow-app" target="_blank" rel="noopener">HEMS 页</a> · <a href="https://uk.ecoflow.com/pages/stream-series-plug-in-solar-battery" target="_blank" rel="noopener">STREAM 系列页</a></div></td>
+                <td><ul>
+                  <li>「Zendure AI-Powered HEMS」（Zenki AI）</li>
+                  <li>2400 AC+ 写「MQTT supported: integrates with Home Assistant, Homey, and more」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/hems" target="_blank" rel="noopener">HEMS 页</a> · <a href="https://zendure.co.uk/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">2400 AC+</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">11</span>充电桩 / 电动车充电</td>
+                <td><ul>
+                  <li>V1 智能充电桩 7.4 kW：插座版 £499、带线版 £549，集合页标「New Release」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/collections/ev-charger" target="_blank" rel="noopener">充电桩集合页</a> · <a href="https://www.ankersolix.com/uk/smart-ev-charger-v1" target="_blank" rel="noopener">V1 产品页</a></div></td>
+                <td><ul>
+                  <li>家储站导航有 PowerPulse 2 充电桩（7 kW，支持动态电价）</li>
+                  <li>首页户储板块标「New Release EcoFlow PowerPulse 2X」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://energy.ecoflow.com/uk/products/powerpulse-2" target="_blank" rel="noopener">PowerPulse 2</a> · <a href="https://energy.ecoflow.com/uk" target="_blank" rel="noopener">家储站</a></div></td>
+                <td><ul>
+                  <li>英国站商品列表里没有充电桩；帮助中心有 EVFlow AC 安装教程</li>
+                  <li>德国站导航的 EVFlow「NEU」在英国站导航没有出现</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/sitemap.xml" target="_blank" rel="noopener">站点地图</a> · <a href="https://support.zendure.com/portal/en/home" target="_blank" rel="noopener">帮助中心</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>4. 答疑与售前<span class="count">6 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">12</span>帮助中心</td>
+                <td><ul>
+                  <li>页脚「Smart Help Center」链接到 support.anker.com，跳到 service.anker.com，以 Anker 充电类产品为主</li>
+                  <li>英国 SOLIX 专属帮助结构 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://support.anker.com/s/" target="_blank" rel="noopener">帮助中心</a></div></td>
+                <td><ul>
+                  <li>ecoflow.com/uk/support/faq，推荐搜索有 STREAM 5000、STREAM AC 5000、STREAM Gateway 等</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ecoflow.com/uk/support/faq" target="_blank" rel="noopener">FAQ</a></div></td>
+                <td><ul>
+                  <li>support.zendure.com，有知识库和工单；热线 +44-808-303-1020</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://support.zendure.com/portal/en/home" target="_blank" rel="noopener">帮助中心</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">13</span>选型工具</td>
+                <td><ul><li>Solarbank 4 商品页「Saving Calculator」：回答 5 个问题，给出推荐配置、年节省和回本周期</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul><li>STREAM AC 5000 商品页「Create energy plan」</li><li>家储站有「Configure My System」和「Free Quote」</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://energy.ecoflow.com/uk/design" target="_blank" rel="noopener">配置页</a></div></td>
+                <td><ul><li>3680 Mix AC+ 商品页按家庭类型给出年节省和回本测算</li><li>博客有「Solar Panel Calculator」</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/products/solarflow-3680-mix-ac" target="_blank" rel="noopener">3680 Mix AC+</a> · <a href="https://zendure.co.uk/blogs/news/solar-panel-calculator-how-to-estimate-your-home-solar-output" target="_blank" rel="noopener">博客计算器</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">14</span>政策与补贴指南<span class="sub-dim">0% VAT、SEG、G98</span></td>
+                <td><ul>
+                  <li>博客专题：G98 Form B 填写、MCS / G98 / Part P 对比、政府储能补助（符合条件的家用电池安装 0% VAT）、SEG 出口电价</li>
+                  <li>BP5000 扩展电池标「Inc. 20% VAT」 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/blogs/solar-battery/g98-form-b-notification-step-by-step" target="_blank" rel="noopener">G98 Form B</a> · <a href="https://www.ankersolix.com/uk/blogs/solar-battery/government-grants-for-solar-battery-storage" target="_blank" rel="noopener">补助专题</a></div></td>
+                <td><ul>
+                  <li>STREAM AC 5000 商品页：「Enjoy the 0% VAT On STREAM + Installation Bundles」</li>
+                  <li>即插即用光伏页讲解 SI 2026 No. 848、BS 7671 修订 4、G98 通知</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">商品页</a> · <a href="https://uk.ecoflow.com/pages/plug-in-solar-panels" target="_blank" rel="noopener">即插即用光伏页</a></div></td>
+                <td><ul>
+                  <li>博客讲 G98 / G99 和英国即插即用规则</li>
+                  <li>没有看到 0% VAT 或 SEG 的专门说明</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/blogs/news/g98-vs-g99" target="_blank" rel="noopener">G98 vs G99</a> · <a href="https://zendure.co.uk/blogs/news/plug-in-solar-uk-beginners-guide" target="_blank" rel="noopener">即插即用指南</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">15</span>博客 / 知识内容</td>
+                <td><ul><li>最新一批 08/12/2026（12 月 8 日），共 51 页</li><li>选题本地化：租房、PAS 63100、Ofgem 电价上限、Octopus 电价比较</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/blogs" target="_blank" rel="noopener">博客</a></div></td>
+                <td><ul><li>最新文章 2026/12/21，如「Best Octopus Tariff for Solar and Battery Storage in the UK」</li></ul>
+                <div class="srcs">来源：<a href="https://www.ecoflow.com/uk/blog" target="_blank" rel="noopener">博客</a></div></td>
+                <td><ul><li>最新文章 Dec 16, 2026「Surplus Solar Energy: Should You Store It or Export It?」，共 5 页</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/blogs/news" target="_blank" rel="noopener">博客</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">16</span>售前咨询入口</td>
+                <td><ul><li>联系页写 24 小时内回复；电话 +44 (0) 1604 936 200，周一至周五 9AM–5PM (GMT)</li><li>页面右侧有聊天图标，实际响应方式 <span class="tag tag-warn">未核实</span></li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/contact" target="_blank" rel="noopener">联系页</a></div></td>
+                <td><ul><li>首页「Chat with Expert」「Online 24 hours」</li><li>热线 0808 8126 006，周一至周五 08:00–16:00（BST）</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/contact-us" target="_blank" rel="noopener">联系页</a></div></td>
+                <td><ul><li>热线 +44-808-303-1020，周一至周五 9:00–18:00（页面写 UTC+1）</li><li>支持工单</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/contact" target="_blank" rel="noopener">联系页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">17</span>社区与用户故事</td>
+                <td><ul><li>Facebook 群组、community.anker.com、Ambassadors 页、首页「#LiveinPower」用户评价</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>EcoFlow Forum、用户故事页、Facebook 群 @EcoflowclubUK</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/" target="_blank" rel="noopener">首页</a> · <a href="https://uk.ecoflow.com/pages/contact-us" target="_blank" rel="noopener">联系页</a></div></td>
+                <td><ul><li>导航「Discovery」下有 Zendure Forum（community.zendure.com）</li><li>首页用户评价是德语和法语</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>5. 转化与履约<span class="count">6 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">18</span>支付与分期</td>
+                <td><ul>
+                  <li>Solarbank 4 E5000 Pro 商品页：「or <strong>£141.58/mo.</strong> for 12 mo. 0% APR*」</li>
+                  <li>站点文案：「0% Interest Up to 12 Months with SplitIt」</li>
+                  <li>分期图标有 Klarna、PayPal</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/products/ae103" target="_blank" rel="noopener">商品页</a></div></td>
+                <td><ul>
+                  <li>STREAM AC 5000：「12 payments of <strong>£133.25</strong> at 0% interest with Splitit」</li>
+                  <li>支付政策：PayPal、银行卡（Visa、MasterCard、Amex、Apple Pay）、Klarna（Pay Now、Pay in 30 days、Pay in 3）</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/" target="_blank" rel="noopener">首页</a> · <a href="https://uk.ecoflow.com/pages/payment-policy" target="_blank" rel="noopener">支付政策</a></div></td>
+                <td><ul>
+                  <li>商品页有「More payment options」</li>
+                  <li>页脚支付图标：Klarna、PayPal、Shop Pay、Apple Pay、Google Pay、Visa、Mastercard 等</li>
+                  <li>分期期数和利率 <span class="tag tag-warn">未核实</span></li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">2400 AC+</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">19</span>会员与积分</td>
+                <td><ul><li>AnkerCredits：100 积分 = £1；消费 £1 得 1 积分；注册得 500 积分</li><li>活动页：「Unlock up to 1,600 free AnkerCredits, worth £16 off orders over £1,000」</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/ankercredits" target="_blank" rel="noopener">积分页</a> · <a href="https://www.ankersolix.com/uk/power-deals" target="_blank" rel="noopener">活动页</a></div></td>
+                <td><ul><li>会员与 EcoCredits；注册得 500 EcoCredits，价值 £25；PLUS 会员</li><li>会员专享 STREAM 圣诞套装与赠品</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/rewards-guide" target="_blank" rel="noopener">会员页</a> · <a href="https://uk.ecoflow.com/pages/stream-promotion" target="_blank" rel="noopener">STREAM 活动页</a></div></td>
+                <td><ul><li>摸底记录未列出会员或积分计划</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">20</span>推荐返现、联盟推广</td>
+                <td><ul>
+                  <li>推荐页：「Refer a Friend, Earn Up to £100 Cash Back」，好友首单最高减 £50</li>
+                  <li>活动横幅写最高 £150，页脚写「Earn 10% Referral Cash」 <span class="tag tag-warn">口径不一致</span></li>
+                  <li>联盟：5% 佣金，30 天 cookie</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/referral" target="_blank" rel="noopener">推荐页</a> · <a href="https://www.ankersolix.com/uk/become-an-affiliate" target="_blank" rel="noopener">联盟页</a></div></td>
+                <td><ul>
+                  <li>首页：「10% discount for your friends, 5% cash back for you」</li>
+                  <li>推荐页：每次成功注册得 100 EcoCredits、每笔成交 5% 返现</li>
+                  <li>联盟：至少 5% 佣金，7 天 cookie</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ecoflow.com/uk/referral" target="_blank" rel="noopener">推荐页</a> · <a href="https://uk.ecoflow.com/pages/affiliate-program" target="_blank" rel="noopener">联盟页</a></div></td>
+                <td><ul>
+                  <li>联盟计划页：标题写最高 10% 佣金，正文写每单最高 5%，通过 Webgains</li>
+                  <li>没有看到消费者推荐返现</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/affiliate-program" target="_blank" rel="noopener">联盟页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">21</span>自提</td>
+                <td><ul><li>没有看到自提 <span class="tag tag-warn">未核实</span></li></ul></td>
+                <td><ul><li>没有看到自提 <span class="tag tag-warn">未核实</span></li></ul></td>
+                <td><ul><li>没有看到自提 <span class="tag tag-warn">未核实</span></li></ul></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">22</span>配送、价格保障、退货、质保</td>
+                <td><ul>
+                  <li>所有订单免运费，3–7 个工作日，只送英国；Amazon 为物流伙伴</li>
+                  <li>12 月 21 日后下单的 Solarbank 4 Pro 可能 1 月 5 日起发货</li>
+                  <li>30-Day Price Guarantee；横幅「30-DAY Price Match」</li>
+                  <li>收货后 30 天内任何理由可退；非质量问题退货运费自理</li>
+                  <li>首页写「up to 5-year warranties」</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/policies/shipping-policy" target="_blank" rel="noopener">配送政策</a> · <a href="https://www.ankersolix.com/uk/policies/refund-policy" target="_blank" rel="noopener">退货政策</a></div></td>
+                <td><ul>
+                  <li>一般 3–7 个工作日；从英国或捷克仓发货；不送苏格兰高地和岛屿、北爱尔兰等</li>
+                  <li>部分商品 2027 年 1 月发货</li>
+                  <li>30 Days Price Guarantee</li>
+                  <li>收货后 30 天内可无条件退货；扣手续费（信用卡 2.6%、PayPal 3.6%、Klarna 2.6%）并自付运费</li>
+                  <li>STREAM 5000 / AC 5000 质保 10 年</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/policies/shipping-policy" target="_blank" rel="noopener">配送政策</a> · <a href="https://uk.ecoflow.com/pages/refund-policy" target="_blank" rel="noopener">退货政策</a></div></td>
+                <td><ul>
+                  <li>尽量从英国仓发货，3–7 天；英国境内免标准运费</li>
+                  <li>Plug-In Solar Kit：商品页「15-Day Pre-Sale」，活动页「Pre-order lead time is 50 days」 <span class="tag tag-warn">不一致</span></li>
+                  <li>横幅「30-Day Price Guarantee」；配送政策提到可选 Xcotton 运输保障</li>
+                  <li>收货后 30 天内可退；另有 14 天取消权，退货运费由 Zendure 承担</li>
+                  <li>2400 AC+、2400 Pro、3680 Mix 系列质保 10 年；SolarFlow 800 为 12 年</li>
+                </ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/shipping-policy" target="_blank" rel="noopener">配送政策</a> · <a href="https://zendure.co.uk/pages/refund-policy" target="_blank" rel="noopener">退货政策</a> · <a href="https://zendure.co.uk/pages/warranty-terms-conditions" target="_blank" rel="noopener">质保条款</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">23</span>以旧换新、翻新机、企业采购</td>
+                <td><ul><li>Trade-in 只针对便携电源 C2000 Gen 2，抵 £70，券有效期写 2 月 24 日至 3 月 31 日</li><li>refurbished 集合页没有列出商品</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk/trade-in" target="_blank" rel="noopener">以旧换新</a> · <a href="https://www.ankersolix.com/uk/collections/refurbished" target="_blank" rel="noopener">翻新机</a></div></td>
+                <td><ul><li>Trade-in 只针对 DELTA / RIVER 便携电源，最高 £700</li><li>企业批量采购：10–19 件减 2%，20 件以上减 5%</li><li>有多款翻新机，含 STREAM AC Pro 翻新</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/pages/trade-in" target="_blank" rel="noopener">以旧换新</a> · <a href="https://uk.ecoflow.com/pages/corporate-purchase" target="_blank" rel="noopener">企业采购</a></div></td>
+                <td><ul><li>没有看到以旧换新或翻新机</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>6. 独立站上新与信任背书<span class="count">2 个对比点</span></h2>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col class="c-dim" /><col /><col /><col /></colgroup>
+            <thead><tr>
+              <th>对比点</th>
+              <th>安克 Anker SOLIX<span class="sku">ankersolix.com/uk</span></th>
+              <th>EcoFlow<span class="sku">uk.ecoflow.com</span></th>
+              <th>Zendure<span class="sku">zendure.co.uk</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="dim"><span class="no">24</span>导航「NEW」标记与近期上新</td>
+                <td><ul><li>导航没有 NEW 标记</li><li>顶部横幅有 S2000 便携电源；EV 充电桩集合页标「New Release」</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk" target="_blank" rel="noopener">首页</a> · <a href="https://www.ankersolix.com/uk/collections/ev-charger" target="_blank" rel="noopener">充电桩集合页</a></div></td>
+                <td><ul><li>导航「Promotion」「Solar System」「Home Battery」带 New 标记</li><li>商品菜单里 Smart Meter、Shelly 电表、Alternator Charger Plus 1000 标 New</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>导航「SolarFlow 3680 Mix Series」和「Plug-in Solar Kit」标 <span class="tag tag-neu">NEW</span></li><li>首页写「Next-Gen Solar Storage / UK-Compliant ENA G98 Bundles」</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/" target="_blank" rel="noopener">首页</a> · <a href="https://zendure.co.uk/pages/sale" target="_blank" rel="noopener">活动页</a></div></td>
+              </tr>
+              <tr>
+                <td class="dim"><span class="no">25</span>信任背书</td>
+                <td><ul><li>左上角「Anker SOLIX No.1」标识</li><li>首页写 146 个国家、超过 2 亿件产品</li></ul>
+                <div class="srcs">来源：<a href="https://www.ankersolix.com/uk" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>首页奖项墙（Red Dot、CES、TIME 等）</li><li>「6M+ Global Users」</li></ul>
+                <div class="srcs">来源：<a href="https://uk.ecoflow.com/" target="_blank" rel="noopener">首页</a></div></td>
+                <td><ul><li>没有德国站那样的 Trust Center（/pages/trust-center 返回 404）</li><li>有「Environmental &amp; Product Sustainability」「Software Security Update Support Periods」页</li></ul>
+                <div class="srcs">来源：<a href="https://zendure.co.uk/pages/trust-center" target="_blank" rel="noopener">Trust Center</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <h2><span class="dot"></span>未核实 / 限制</h2>
+        <ul class="key-points">
+          <li>赠品力度：安克赠品「Smart Meter Gen 2 + 120A CT Cable」的 £119 在商品页写成 RRP £119.00（划线），未找到英国单独售卖价；按赠品标价 £119 计算为 7.0%、折算价 £1,580。</li>
+          <li>赠品力度：EcoFlow「Free Gifts Worth £218」仅会员专享，只写在 STREAM 5000 套装上；STREAM AC 5000 单机页未见赠品，赠品占现价未核实。</li>
+          <li>赠品力度：Zendure 首页横幅「Gift £84.99」是划掉的价格，未说明赠品是什么、适用哪些商品；活动页 Smart Meter 1CT-S 售价 £84.99。赠品占现价未核实。</li>
+          <li>安克 Solarbank 4 E5000 Pro 分期月供用页面显示的 £141.58/mo.；原始 HTML 另有 £177.42/mo.（对应 £2,129.00），未核实。</li>
+          <li>安克活动页「Terms and Conditions」的具体内容和日期。</li>
+          <li>安克转盘的奖品清单、概率和参与条件。</li>
+          <li>安克推荐返现口径：推荐页最高 £100，活动横幅最高 £150，页脚 10% 返现。</li>
+          <li>安克商品页一处写官方安装服务「will be available in the future」，与已上架的 £899 安装服务矛盾。</li>
+          <li>安克 BP5000 标「Inc. 20% VAT」与 0% VAT 的关系。</li>
+          <li>Zendure 英国站分期的期数与利率。</li>
+          <li>Zendure Plug-In Solar Kit 预售周期：商品页 15 天，活动页 50 天。</li>
+          <li>三家英国站是否提供自提。</li>
+          <li>安克英国 SOLIX 帮助中心的结构。</li>
+          <li>三家在线客服的实际响应方式。</li>
+          <li>安克和 EcoFlow 安装服务在英格兰以外地区的实际可得性。</li>
+          <li>本次只浏览，没有加购、下单或填写信息。</li>
+        </ul>
+      </section>
+    </section>
+
+    <p class="foot">数据来源：《三家品牌独立站对比点》摸底记录（2026-12-22 17:45–18:10，北京时间）；英国站来自《三家品牌英国独立站对比点》摸底记录（2026-12-22 18:25–18:45，北京时间）。</p>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.market-switch button');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const market = btn.dataset.market;
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.getElementById('view-de').hidden = market !== 'de';
+        document.getElementById('view-nl').hidden = market !== 'nl';
+        document.getElementById('view-uk').hidden = market !== 'uk';
+        window.scrollTo(0, 0);
+      });
+    });
+  </script>
+</body>
+</html>

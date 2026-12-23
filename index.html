@@ -31,6 +31,7 @@
     <button role="tab" data-tab="news">日报情况</button>
     <button role="tab" data-tab="opinion">舆论情况</button>
     <button role="tab" data-tab="cert">认证情况</button>
+    <button role="tab" data-tab="sites">独立站对比</button>
   </nav>
   <div class="sub"><a id="open" href="price/" target="_blank" rel="noopener">在新窗口打开当前页 ↗</a></div>
 </header>
@@ -39,9 +40,10 @@
   <section id="news" data-src="https://wenxuanguo-jpg.github.io/balcony-energy-weekly-review/"><iframe data-src="https://wenxuanguo-jpg.github.io/balcony-energy-weekly-review/" title="日报情况" loading="lazy"></iframe></section>
   <section id="opinion" data-src="https://wenxuanguo-jpg.github.io/zendure-opinion-weekly/"><iframe data-src="https://wenxuanguo-jpg.github.io/zendure-opinion-weekly/" title="舆论情况" loading="lazy"></iframe></section>
   <section id="cert" data-src="https://wenxuanguo-jpg.github.io/cert-matrix/"><iframe data-src="https://wenxuanguo-jpg.github.io/cert-matrix/" title="认证情况" loading="lazy"></iframe></section>
+  <section id="sites" data-src="sites/"><iframe data-src="sites/" title="独立站对比" loading="lazy"></iframe></section>
 </main>
 <script>
-  const tabs = ["price","news","opinion","cert"];
+  const tabs = ["price","news","opinion","cert","sites"];
   function show(id) {
     if (!tabs.includes(id)) id = "price";
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
