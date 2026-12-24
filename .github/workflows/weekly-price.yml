@@ -2,8 +2,23 @@ name: 每周四更新价格情况
 
 on:
   schedule:
-    # 每周四 09:00（北京时间）= 周四 01:00 UTC
-    - cron: "0 1 * * 4"
+    # Cloudflare 会在周四 09:00 Asia/Shanghai 调用 workflow_dispatch。
+    # 下面这些 GitHub schedule 只作兜底：Cloudflare 没触发，或 GitHub 自己的
+    # schedule 延迟/丢弃时，同一天稍后再试。09:00 保留为第一档兜底。
+    - cron: "0 9 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "7 9 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "23 9 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "53 9 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "37 10 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "17 14 * * 4"
+      timezone: "Asia/Shanghai"
+    - cron: "17 20 * * 4"
+      timezone: "Asia/Shanghai"
   workflow_dispatch:
 
 permissions:
@@ -18,16 +33,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 需要完整历史，才能看到 price/index.html 最近一次提交的日期。
+          fetch-depth: 0
+
+      - name: 本周四已更新则跳过兜底重跑
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          last_ts=$(git log -1 --format=%ct -- price/index.html || true)
+          if [ -z "$last_ts" ]; then
+            echo "找不到 price/index.html 的提交记录，继续更新"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last_day=$(TZ=Asia/Shanghai date -d "@${last_ts}" +%Y-%m-%d)
+          last_subject=$(git log -1 --format=%s -- price/index.html || true)
+          echo "today=${today} last_price_commit_day=${last_day} last_subject=${last_subject}"
+          if [ "$last_day" = "$today" ]; then
+            echo "price/index.html 已在本周四（Asia/Shanghai）更新过，跳过兜底重跑"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       # 从公开的竞品价格监控看板取数，重新生成 price/index.html（样稿 v3 版式）
       - name: 生成价格页
+        if: steps.gate.outputs.skip != 'true'
         run: python3 scripts/build_price_page.py
 
       - name: 提交更新
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
