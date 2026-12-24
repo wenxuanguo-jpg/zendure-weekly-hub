@@ -1,0 +1,13 @@
+{
+  "name": "thursday-dispatch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "wrangler types",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "4.177.0"
+  }
+}

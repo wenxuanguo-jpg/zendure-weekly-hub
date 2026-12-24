@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thursday-dispatch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": {
+    // Thursday 09:00 Asia/Shanghai = Thursday 01:00 UTC.
+    // Cloudflare weekdays are 1=Sunday ... 5=Thursday, so use THU rather than GitHub's 4.
+    "crons": ["0 1 * * THU"]
+  },
+  "secrets": {
+    "required": ["GITHUB_DISPATCH_TOKEN"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local development. Do not commit real tokens.
+GITHUB_DISPATCH_TOKEN=
