@@ -54,8 +54,14 @@ jobs:
           last_day=$(TZ=Asia/Shanghai date -d "@${last_ts}" +%Y-%m-%d)
           last_subject=$(git log -1 --format=%s -- price/index.html || true)
           echo "today=${today} last_price_commit_day=${last_day} last_subject=${last_subject}"
-          if [ "$last_day" = "$today" ]; then
-            echo "price/index.html 已在本周四（Asia/Shanghai）更新过，跳过兜底重跑"
+          # 兜底任务可能拖到周五甚至更晚才启动。只比较“当天”会在跨过零点后失效，
+          # 所以改为：只要 price/index.html 在本周四（含）之后已经提交过，就跳过。
+          dow=$(TZ=Asia/Shanghai date +%u)   # 1=周一 … 4=周四 … 7=周日
+          days_since_thu=$(( (dow + 3) % 7 ))
+          week_thu=$(TZ=Asia/Shanghai date -d "${today} -${days_since_thu} days" +%Y-%m-%d)
+          echo "week_thursday=${week_thu}"
+          if [ "$last_day" \> "$week_thu" ] || [ "$last_day" = "$week_thu" ]; then
+            echo "price/index.html 已在本周四 ${week_thu}（Asia/Shanghai）或之后更新过，跳过兜底重跑"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
